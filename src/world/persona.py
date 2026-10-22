@@ -107,6 +107,8 @@ def assign(
 ) -> list[ParticipantParams]:
     """参加者n人分のParticipantParamsを生成する（FR-P6, FR-P7）。
     alpha/beta/gamma/w_sys/w_sns/b はペルソナ型ごとの固定値（A7）。
+    b のみ config.personas.b_scale を掛けてから使う（既定 1.0 は表の値そのまま。
+    0.0 で基準リスクを除去した条件を構成できる。E1 診断用）。
     theta_react のみ Beta(mu*nu, (1-mu)*nu) から連続的に生成する（FR-P7）。
     生成順序は persona ストリームのみを消費し、他のストリームに影響しない。
     n は config.network.n と一致させること。二重指定であり、異なる値を渡すと
@@ -129,6 +131,7 @@ def assign(
     """
     persona_table = load_persona_table(config.personas.table_path)
     concentration_nu = config.personas.concentration_nu
+    b_scale = config.personas.b_scale
 
     counts = _persona_counts(persona_table, n)
 
@@ -162,7 +165,7 @@ def assign(
                 gamma=p["gamma"],
                 w_sys=p["w_sys"],
                 w_sns=p["w_sns"],
-                b=p["b"],
+                b=float(p["b"]) * b_scale,
                 theta_react=theta_react,
             )
         )

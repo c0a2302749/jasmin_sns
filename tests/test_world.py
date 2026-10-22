@@ -29,6 +29,7 @@ def test_F03_A14_network_is_connected(small_config):
         p=small_config.network.p,
         rng=streams["network"],
         max_tries=small_config.network.max_tries,
+        kind="ws",
     )
 
     g = nx.Graph()
@@ -307,6 +308,7 @@ def test_F03_neighbors_are_tuple(small_config):
         p=small_config.network.p,
         rng=rng.streams(2)["network"],
         max_tries=small_config.network.max_tries,
+        kind="ws",
     )
     assert isinstance(neighbors, tuple)
     assert all(isinstance(nbr, np.ndarray) for nbr in neighbors)
@@ -394,6 +396,7 @@ def test_F03_A14_exhausted_tries_raise(small_config):
             p=small_config.network.p,
             rng=rng.streams(1)["network"],
             max_tries=0,
+            kind="ws",
         )
 
 
@@ -405,6 +408,7 @@ def test_F03_neighbors_are_sorted_and_frozen(small_config):
         p=small_config.network.p,
         rng=rng.streams(2)["network"],
         max_tries=small_config.network.max_tries,
+        kind="ws",
     )
 
     assert len(neighbors) == small_config.network.n
@@ -420,7 +424,7 @@ def test_F03_same_seed_same_topology(small_config):
     """同一シードではトポロジが完全一致する (F-03, NFR-1)。"""
     kwargs = dict(n=small_config.network.n, k=small_config.network.k,
                   p=small_config.network.p,
-                  max_tries=small_config.network.max_tries)
+                  max_tries=small_config.network.max_tries, kind="ws")
     n1 = build_neighbors(rng=rng.streams(11)["network"], **kwargs)
     n2 = build_neighbors(rng=rng.streams(11)["network"], **kwargs)
 
@@ -453,3 +457,68 @@ def test_F02_F06_build_world_reproducible_params_and_attrs(small_config):
         np.testing.assert_array_equal(getattr(w1.attrs, field), getattr(w2.attrs, field))
     assert w1.attrs.condition == w2.attrs.condition == Ablation.NONE
     assert w1.attrs.k_react == w2.attrs.k_react == small_config.model.k_react
+
+
+def test_F03_kinds_er_ba_connected_and_frozen(small_config):
+    """kind=er / ba も連結でソート済み・writeable=False (C系, F-03, NFR-1)。"""
+    n = small_config.network.n
+    for kind in ("er", "ba"):
+        neighbors = build_neighbors(
+            n=n, k=4, p=0.3, rng=rng.streams(5)["network"],
+            max_tries=100, kind=kind)
+        g = nx.Graph()
+        g.add_nodes_from(range(n))
+        for i, neigh in enumerate(neighbors):
+            for j in neigh:
+                g.add_edge(i, int(j))
+        assert nx.is_connected(g), kind
+        for i, nbr in enumerate(neighbors):
+            assert nbr.tolist() == sorted(nbr.tolist())
+            assert not nbr.flags.writeable
+            assert i not in nbr.tolist()
+
+
+def test_theta_react_override_applies_to_params_and_attrs(small_config):
+    """theta_react_override は params と attrs の両方に反映され、RNG は消費しない (B2)。"""
+    from dataclasses import replace
+
+    cfg = replace(small_config,
+                  personas=replace(small_config.personas,
+                                   theta_react_override=0.5))
+    w_ovr = build_world(cfg, seed=11)
+    w_base = build_world(small_config, seed=11)
+
+    assert all(p.theta_react == 0.5 for p in w_ovr.params)
+    assert np.all(w_ovr.attrs.theta_react == 0.5)
+    # RNG 消費なし: O0 / update_order / neighbors はベースラインと一致
+    np.testing.assert_array_equal(w_ovr.O0, w_base.O0)
+    np.testing.assert_array_equal(w_ovr.update_order, w_base.update_order)
+    for a, b in zip(w_ovr.neighbors, w_base.neighbors, strict=True):
+        np.testing.assert_array_equal(a, b)
+
+
+def test_b_scale_applies_to_params_and_attrs(small_config):
+    """b_scale は params と attrs の b に反映され、RNG は消費しない (E1)。"""
+    from dataclasses import replace
+
+    cfg0 = replace(small_config, personas=replace(small_config.personas, b_scale=0.0))
+    cfg2 = replace(small_config, personas=replace(small_config.personas, b_scale=2.0))
+    w0 = build_world(cfg0, seed=11)
+    w2 = build_world(cfg2, seed=11)
+    w_base = build_world(small_config, seed=11)
+
+    # b_scale=0: 基準リスクが完全に除去される
+    assert all(p.b == 0.0 for p in w0.params)
+    assert np.all(w0.attrs.b == 0.0)
+    assert np.all(w0.R0 == 0.0)
+
+    # b_scale=2: ペルソナ表の b の 2 倍
+    for p0, p2 in zip(w_base.params, w2.params, strict=True):
+        assert p2.b == pytest.approx(2.0 * p0.b)
+    assert np.allclose(w2.attrs.b, 2.0 * w_base.attrs.b)
+
+    # RNG 消費なし: O0 / update_order / neighbors はベースラインと一致
+    np.testing.assert_array_equal(w0.O0, w_base.O0)
+    np.testing.assert_array_equal(w0.update_order, w_base.update_order)
+    for a, b in zip(w0.neighbors, w_base.neighbors, strict=True):
+        np.testing.assert_array_equal(a, b)

@@ -1,0 +1,60 @@
+{
+  "run_id": "run_20261022_122934_2b27",
+  "schema_version": 1,
+  "status": "completed",
+  "config": {
+    "model": {
+      "S": 2.0,
+      "k_react": 1.0,
+      "T_max": 500,
+      "T_min": 10,
+      "eps": 0.0001,
+      "clip_R": true
+    },
+    "network": {
+      "n": 100,
+      "k": 4,
+      "p": 0.15,
+      "max_tries": 100,
+      "kind": "ws"
+    },
+    "init_opinion": {
+      "mean": 0.5,
+      "std": 0.1
+    },
+    "personas": {
+      "table": "persona_A",
+      "concentration_nu": 10.0,
+      "theta_react_override": null,
+      "b_scale": 0.0,
+      "table_path": "/home/manaka/jasmin_sns/configs/persona_A.yaml"
+    },
+    "experiment": {
+      "master_seed_start": 60,
+      "n_seeds": 30,
+      "W_values": [
+        0.0
+      ],
+      "ablation_conditions": [
+        "none",
+        "ABL-ALPHA"
+      ]
+    },
+    "stopping": {
+      "update_mode": "gauss_seidel"
+    },
+    "metrics": {
+      "theta": 0.5,
+      "bootstrap_B": 10000,
+      "bootstrap_seed": 12345
+    },
+    "logging": {
+      "log_every": 1,
+      "debug_terms": false
+    },
+    "warnings": [],
+    "source_path": "configs/e2_sb0.0_o0.5.yaml"
+  },
+  "warnings": [],
+  "failed_pairs": []
+}
