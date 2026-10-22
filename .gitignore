@@ -11,3 +11,7 @@ wheels/
 .venv
 docs/md/
 .mypy_cache/
+
+# Large hive run artifacts (trajectory/static are bulk; summary/manifest/checks/report are tracked)
+runs/*/trajectory/
+runs/*/static/
