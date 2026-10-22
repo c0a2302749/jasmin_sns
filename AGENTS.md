@@ -43,6 +43,7 @@ SNS opinion-dynamics simulation (Python >=3.12, `uv`-managed). `README.md` is em
 - `scripts/traj.py` — 軌跡の集計 (trajectory parquet を読む唯一の補助)。
 - 出力 CSV: `artifacts/e1_bias{,_confirm}.csv`, `artifacts/e2_decompose_d{,_confirm}.csv`, `artifacts/e3_threshold{,_confirm}.csv`, `artifacts/e3b_sigma{,_confirm}.csv`, `artifacts/e4_network{,_confirm}.csv`. `_confirm` は確認シード (60–89) の版。
 - 設定: `configs/e1_*.yaml`, `configs/e2_*.yaml`, `configs/e3_*.yaml`, `configs/e3b_sigma{0.05,0.1,0.15,0.2}.yaml`, `configs/e4_k{2,4,10}_p{0,0.15,1}.yaml`. E3(b)/E4 は O0=0.8・`ablation_conditions` 4条件・`n_seeds: 30`・`W_values: [0.6, 1.0]`。探索 = シード0–29、確認 = 60–89 (`--seed-start`/`--n-seeds` で上書き)。
+- 追加の確認（persona・参加者数）: `configs/c2_{default,persona_B,persona_C,n50,n200,n500}.yaml` = 15シード・`W` 0.1刻み・`ablation_conditions: [none]`。`scripts/c_robustness.py --run label=path` でピーク $W$ / $|E_{rate}|$ / 対ペア差のCIを出す（label に `=` を含めないこと）。2026-10-22 の再実行で persona_A/B/C・N=50/200 は旧 run と数値が一致し、`kind="ws"` の再現性（bit-for-bit）を確認した。
 
 ## Invariants (do not break)
 
