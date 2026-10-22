@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import math
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -32,12 +33,14 @@ class ModelConfig:
         T_max: シミュレーションの上限ターン数。
         T_min: シミュレーションの下限ターン数。
         eps: 収束判定に使用する許容誤差。
+        clip_R: False で R の [0,1] クリップを外す (B2 no_clip 診断専用)。
     """
     S: float
     k_react: float
     T_max: int
     T_min: int
     eps: float
+    clip_R: bool
 
 
 @dataclass(frozen=True)
@@ -49,11 +52,14 @@ class NetworkConfig:
         k: 初期リングネットワークにおける各ノードの次数（偶数）。
         p: エッジのつなぎ替え確率。
         max_tries: 連結グラフを生成するための最大試行回数。
+        kind: ネットワーク種別 ("ws" | "er" | "ba")。
+            ws: Watts-Strogatz (k, p)、er: 連結 ER (n, p)、ba: Barabasi-Albert (m=k//2)。
     """
     n: int
     k: int
     p: float
     max_tries: int
+    kind: str
 
 
 @dataclass(frozen=True)
@@ -75,10 +81,16 @@ class PersonaConfig:
     Attributes:
         table: 読み込むペルソナ設定ファイル（YAML）の名前。
         concentration_nu: Beta分布の集中度パラメータ。
+        theta_react_override: null 以外のとき全参加者の theta_react を上書きする
+            (B2 theta05 診断専用。RNG は消費しない)。
+        b_scale: 基準リスク b_i のスケール。1.0 はペルソナ表の値をそのまま使う
+            (E1 診断専用)。0.0 で基準リスクを除去できる。RNG は消費しない。
         table_path: 解決済みのペルソナ設定ファイルの絶対または相対パス。
     """
     table: str
     concentration_nu: float
+    theta_react_override: float | None
+    b_scale: float
     table_path: str = ""
 
 
@@ -189,6 +201,10 @@ def _check_and_warn(cfg_dict: dict[str, Any]) -> list[str]:
         ConfigError: experiment.W_values の要素が [0, 1] の範囲外の場合。
         ConfigError: experiment.ablation_conditions に未知の条件が含まれる場合。
         ConfigError: stopping.update_mode が "gauss_seidel" か "jacobi" でない場合。
+        ConfigError: model.clip_R が真偽値でない場合。
+        ConfigError: network.kind が ws / er / ba のいずれでもない場合（ba で k < 2 も含む）。
+        ConfigError: personas.theta_react_override が null でも [0, 1] でもない場合。
+        ConfigError: personas.b_scale が 0 以上の有限値でない場合。
 
     Returns:
         警告メッセージのリスト（エラーなしの場合のみ到達する）。
@@ -228,15 +244,27 @@ def _check_and_warn(cfg_dict: dict[str, Any]) -> list[str]:
         if eps <= 0:
             raise ConfigError(f"model.eps は正の実数でなければならない: {eps}")
 
+        clip_R = model["clip_R"]
+        if not isinstance(clip_R, bool):
+            raise ConfigError(
+                f"model.clip_R は真偽値でなければならない: {clip_R!r}")
+
         # --- Network ---
         net = cfg_dict["network"]
         n, k, p = int(net["n"]), int(net["k"]), float(net["p"])
+        kind = net["kind"]
         if n <= 0:
             raise ConfigError(f"network.n は正の整数でなければならない: {n}")
         if k % 2 != 0 or k >= n:
             raise ConfigError(f"network.k は偶数かつ n 未満でなければならない: k={k}, n={n}")
         if not (0.0 <= p <= 1.0):
             raise ConfigError(f"network.p は [0, 1] の範囲でなければならない: {p}")
+        if kind not in ("ws", "er", "ba"):
+            raise ConfigError(
+                f"network.kind は ws / er / ba のいずれかでなければならない: {kind!r}")
+        if kind == "ba" and k < 2:
+            raise ConfigError(
+                f"network.kind=ba は m=k//2>=1 に必要な k>=2 を要求する: k={k}")
 
         max_tries = int(net["max_tries"])
         if max_tries < 1:
@@ -247,6 +275,17 @@ def _check_and_warn(cfg_dict: dict[str, Any]) -> list[str]:
         std = float(init["std"])
         if std < 0:
             raise ConfigError(f"init_opinion.std は非負でなければならない: {std}")
+
+        # --- Personas ---
+        override = cfg_dict["personas"]["theta_react_override"]
+        if override is not None and not (0.0 <= float(override) <= 1.0):
+            raise ConfigError(
+                f"personas.theta_react_override は null か [0, 1] でなければならない: {override}")
+
+        b_scale = float(cfg_dict["personas"]["b_scale"])
+        if not math.isfinite(b_scale) or b_scale < 0.0:
+            raise ConfigError(
+                f"personas.b_scale は 0 以上の有限値でなければならない: {b_scale}")
 
         # --- Experiment ---
         exp = cfg_dict["experiment"]
@@ -330,6 +369,8 @@ def load(path: str | Path) -> Config:
             personas=PersonaConfig(
                 table=table_name,
                 concentration_nu=raw["personas"]["concentration_nu"],
+                theta_react_override=raw["personas"]["theta_react_override"],
+                b_scale=float(raw["personas"]["b_scale"]),
                 table_path=table_path,
             ),
             experiment=ExperimentConfig(
@@ -376,6 +417,8 @@ def run_id(config: Config) -> str:
         "personas": {
             "table": config.personas.table,
             "concentration_nu": config.personas.concentration_nu,
+            "theta_react_override": config.personas.theta_react_override,
+            "b_scale": config.personas.b_scale,
         },
         "experiment": asdict(config.experiment),
         "stopping": asdict(config.stopping),

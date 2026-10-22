@@ -21,10 +21,12 @@ from config import Config, ConfigError, load, run_id
 def _valid_cfg_data() -> dict[str, Any]:
     """検査を素通りする最小構成の設定辞書を返す。"""
     return {
-        "model": {"S": 2.0, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4},
-        "network": {"n": 20, "k": 2, "p": 0.1, "max_tries": 100},
+        "model": {"S": 2.0, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4,
+                  "clip_R": True},
+        "network": {"n": 20, "k": 2, "p": 0.1, "max_tries": 100, "kind": "ws"},
         "init_opinion": {"mean": 0.5, "std": 0.1},
-        "personas": {"table": "test_persona", "concentration_nu": 10.0},
+        "personas": {"table": "test_persona", "concentration_nu": 10.0,
+                     "theta_react_override": None, "b_scale": 1.0},
         "experiment": {
             "master_seed_start": 0,
             "n_seeds": 5,
@@ -87,8 +89,10 @@ def test_F01_load_valid_config(cfg_file):
 
 
 @pytest.mark.parametrize("patch", [
-    {"model": {"S": 0.0, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4}},
-    {"model": {"S": -1.5, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4}},
+    {"model": {"S": 0.0, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4,
+               "clip_R": True}},
+    {"model": {"S": -1.5, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4,
+               "clip_R": True}},
 ])
 def test_F01_rejects_non_positive_S(tmp_path, patch):
     """S <= 0 は ConfigError (F-01, A3)。"""
@@ -101,7 +105,7 @@ def test_F01_rejects_non_positive_S(tmp_path, patch):
 def test_F01_rejects_bad_k(tmp_path, k):
     """k が奇数または n 以上は ConfigError (F-01)。n=20 に対する k=3(奇数)/20/22 を検証。"""
     data = _valid_cfg_data()
-    data["network"] = {"n": 20, "k": k, "p": 0.1, "max_tries": 100}
+    data["network"] = {"n": 20, "k": k, "p": 0.1, "max_tries": 100, "kind": "ws"}
     with pytest.raises(ConfigError):
         load(_write_pair(tmp_path, data))
 
@@ -110,7 +114,7 @@ def test_F01_rejects_bad_k(tmp_path, k):
 def test_F01_rejects_p_out_of_range(tmp_path, p):
     """p ∉ [0, 1] は ConfigError (F-01)。"""
     data = _valid_cfg_data()
-    data["network"] = {"n": 20, "k": 2, "p": p, "max_tries": 100}
+    data["network"] = {"n": 20, "k": 2, "p": p, "max_tries": 100, "kind": "ws"}
     with pytest.raises(ConfigError):
         load(_write_pair(tmp_path, data))
 
@@ -165,7 +169,8 @@ def test_F01_rejects_missing_persona_table(tmp_path):
 def test_F01_warns_bistable_S(tmp_path):
     """S > 2 は止めずに bistable 警告を Config.warnings に格納 (F-01, A3)。"""
     data = _valid_cfg_data()
-    data["model"] = {"S": 2.5, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4}
+    data["model"] = {"S": 2.5, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4,
+                     "clip_R": True}
     cfg = load(_write_pair(tmp_path, data))
 
     assert cfg.model.S == 2.5
@@ -175,7 +180,8 @@ def test_F01_warns_bistable_S(tmp_path):
 def test_F01_warns_k_react_out_of_sensitivity_range(tmp_path):
     """k_react ∉ [0, 2] は止めずに警告 (F-01, A9)。"""
     data = _valid_cfg_data()
-    data["model"] = {"S": 2.0, "k_react": 3.0, "T_max": 50, "T_min": 5, "eps": 1e-4}
+    data["model"] = {"S": 2.0, "k_react": 3.0, "T_max": 50, "T_min": 5, "eps": 1e-4,
+                     "clip_R": True}
     cfg = load(_write_pair(tmp_path, data))
 
     assert any("k_react" in w for w in cfg.warnings)
@@ -220,7 +226,8 @@ def test_F01_run_id_digest_reflects_config(tmp_path):
     """設定が変わればハッシュ部（末尾4桁）が変わる。"""
     cfg = load(_write_pair(tmp_path, _valid_cfg_data()))
     data = _valid_cfg_data()
-    data["model"] = {"S": 1.5, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4}
+    data["model"] = {"S": 1.5, "k_react": 1.0, "T_max": 50, "T_min": 5, "eps": 1e-4,
+                     "clip_R": True}
     cfg2 = load(_write_pair(tmp_path, data, name="other_config"))
 
     assert run_id(cfg)[-4:] != run_id(cfg2)[-4:]
@@ -275,7 +282,7 @@ def test_F01_rejects_non_positive_eps(tmp_path, eps):
 def test_F01_rejects_non_positive_max_tries(tmp_path, tries):
     """max_tries < 1 は ConfigError (F-01, A14)。"""
     data = _valid_cfg_data()
-    data["network"] = {"n": 20, "k": 2, "p": 0.1, "max_tries": tries}
+    data["network"] = {"n": 20, "k": 2, "p": 0.1, "max_tries": tries, "kind": "ws"}
     with pytest.raises(ConfigError):
         load(_write_pair(tmp_path, data))
 
@@ -345,3 +352,76 @@ def test_F01_rejects_empty_file(tmp_path):
     cfg_file.write_text("", encoding="utf-8")
     with pytest.raises(ConfigError):
         load(cfg_file)
+
+
+def test_F01_rejects_unknown_network_kind(tmp_path):
+    """network.kind が ws/er/ba 以外は ConfigError (C系)。"""
+    data = _valid_cfg_data()
+    data["network"] = {**data["network"], "kind": "ring"}
+    with pytest.raises(ConfigError):
+        load(_write_pair(tmp_path, data))
+
+
+def test_F01_ba_requires_k_ge_2(tmp_path):
+    """kind=ba で k < 2 は ConfigError (m=k//2 >= 1)。"""
+    data = _valid_cfg_data()
+    data["network"] = {**data["network"], "kind": "ba", "k": 0}
+    with pytest.raises(ConfigError):
+        load(_write_pair(tmp_path, data))
+
+
+def test_F01_rejects_non_bool_clip_R(tmp_path):
+    """model.clip_R が真偽値でない場合は ConfigError (B2)。"""
+    data = _valid_cfg_data()
+    data["model"] = {**data["model"], "clip_R": "yes"}
+    with pytest.raises(ConfigError):
+        load(_write_pair(tmp_path, data))
+
+
+@pytest.mark.parametrize("override", [-0.1, 1.5])
+def test_F01_rejects_bad_theta_react_override(tmp_path, override):
+    """personas.theta_react_override が null でも [0, 1] でもない場合 ConfigError (B2)。"""
+    data = _valid_cfg_data()
+    data["personas"] = {**data["personas"], "theta_react_override": override}
+    with pytest.raises(ConfigError):
+        load(_write_pair(tmp_path, data))
+
+
+def test_F01_accepts_theta_react_override_in_range(tmp_path):
+    """[0, 1] 内の override はそのまま読み込まれる (B2)。"""
+    data = _valid_cfg_data()
+    data["personas"] = {**data["personas"], "theta_react_override": 0.5}
+    cfg = load(_write_pair(tmp_path, data))
+    assert cfg.personas.theta_react_override == 0.5
+
+
+@pytest.mark.parametrize("scale", [-0.1, float("nan"), float("inf")])
+def test_F01_rejects_bad_b_scale(tmp_path, scale):
+    """personas.b_scale が 0 以上の有限値でない場合 ConfigError (E1)。"""
+    data = _valid_cfg_data()
+    data["personas"] = {**data["personas"], "b_scale": scale}
+    with pytest.raises(ConfigError):
+        load(_write_pair(tmp_path, data))
+
+
+def test_F01_accepts_b_scale(tmp_path):
+    """0 以上の有限値 b_scale はそのまま読み込まれる (E1)。"""
+    data = _valid_cfg_data()
+    data["personas"] = {**data["personas"], "b_scale": 0.0}
+    cfg = load(_write_pair(tmp_path, data))
+    assert cfg.personas.b_scale == 0.0
+
+
+def test_F01_run_id_digest_reflects_new_keys(tmp_path):
+    """kind / clip_R / theta_react_override / b_scale が run_id ハッシュに反映される。"""
+    cfg = load(_write_pair(tmp_path, _valid_cfg_data()))
+    for name, section, keys in [
+        ("cfg_kind", "network", {"kind": "er"}),
+        ("cfg_clip", "model", {"clip_R": False}),
+        ("cfg_ovr", "personas", {"theta_react_override": 0.5}),
+        ("cfg_bscale", "personas", {"b_scale": 0.5}),
+    ]:
+        data = _valid_cfg_data()
+        data[section] = {**data[section], **keys}
+        other = load(_write_pair(tmp_path, data, name=name))
+        assert run_id(cfg)[-4:] != run_id(other)[-4:]

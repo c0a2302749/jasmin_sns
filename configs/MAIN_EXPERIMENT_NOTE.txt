@@ -85,3 +85,15 @@
 >   schema_summary_seeds60-89_3f86.csv (720行, sha256 81499286463589034eacc1d4cbd57779dfa5257f7d2b97b4d7ccea182932b333)
 >   schema_summary_seeds0-29_e4bd.csv  (720行, sha256 84ea3e0200eb9aff36420d3c494758325b7b9064a44515e5b41c59b4ec3b2fdd)
 >   各 hashes_*.json に config_hash (3f86 / e4bd)・git_commit・csv sha256 を記録。
+>
+> hive 移行 (2026-10-21): 全実験を runs/<run_id>/ の hive 形式に移行した。
+>   主実験 grid run: configs/main_o0_080_grid.yaml (21点W × 5条件, log_every=5)。
+>     seeds0-29 / seeds60-89 の2 run。summary は 22列 (rate_init/rate_ctrl/rate_treat/
+>     mean_w_eff_treat を末尾追加, SUMMARY_SCHEMA append-only)。ABL-SYS が5条件目。
+>   legacy 18列 CSV は grid run から W∈{0.0,0.5,0.55,0.6,0.75,1.0} × 旧4条件で
+>     再生成し sha256 が上記 e4bd/3f86 と byte 一致することを確認して artifacts/legacy/
+>     に退避した。現 artifacts/*.csv は同名 run_id ハッシュ付き 22列版。
+>   config 拡張: model.clip_R(bool) / network.kind(ws|er|ba) /
+>     personas.theta_react_override(null|float)。run_id ハッシュに3者を追加。
+>   分析は scripts/hive.py 経由の --run 方式 (manifest を正典とし再計算しない)。
+

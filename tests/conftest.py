@@ -20,12 +20,14 @@ def small_config(tmp_path) -> Config:
             "T_max": 50,
             "T_min": 5,
             "eps": 1e-4,
+            "clip_R": True,
         },
         "network": {
             "n": 20,
             "k": 2,
             "p": 0.1,
             "max_tries": 100,
+            "kind": "ws",
         },
         "init_opinion": {
             "mean": 0.5,
@@ -34,6 +36,8 @@ def small_config(tmp_path) -> Config:
         "personas": {
             "table": "test_persona",
             "concentration_nu": 10.0,
+            "theta_react_override": None,
+            "b_scale": 1.0,
         },
         "experiment": {
             "master_seed_start": 0,
