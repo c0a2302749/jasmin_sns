@@ -1,0 +1,428 @@
+commit=a26889fc00ed99a83cb0966f720689e5d42b6846 DIRTY
+config=configs/default.yaml
+uncommitted:
+M AGENTS.md
+ A artifacts/README.md
+ A artifacts/hashes_2a85_seeds60-89.json
+ A artifacts/hashes_bbf0_seeds0-29.json
+ R artifacts/hashes_3f86_seeds60-89.json -> artifacts/legacy/hashes_3f86_seeds60-89.json
+ R artifacts/hashes_e4bd_seeds0-29.json -> artifacts/legacy/hashes_e4bd_seeds0-29.json
+ R artifacts/schema_summary_seeds0-29_e4bd.csv -> artifacts/legacy/schema_summary_seeds0-29_e4bd.csv
+ R artifacts/schema_summary_seeds60-89_3f86.csv -> artifacts/legacy/schema_summary_seeds60-89_3f86.csv
+ A artifacts/schema_summary_seeds0-29_bbf0.csv
+ A artifacts/schema_summary_seeds60-89_2a85.csv
+ M configs/e2_sb0.0_o0.5.yaml
+ M configs/e2_sb0.0_o0.8.yaml
+ M configs/e2_sb1.0_o0.5.yaml
+ M configs/e2_sb1.0_o0.8.yaml
+ M docs/plan_e1_e3_20261022.md
+ A logs/50_grid_runner.log
+ A logs/50_main_grid_seeds0-29.log
+ A logs/51_main_grid_seeds60-89.log
+ A logs/52_report_seeds0-29.log
+ A logs/53_report_seeds60-89.log
+ A logs/54_run_rest.log
+ A logs/60_decompose_seeds60-89.log
+ A logs/61_compare_crn.log
+ A logs/62_b1.log
+ A logs/63_ci_emaj.log
+ A logs/64_emaj_rates.log
+ A logs/65_b2.log
+ A logs/66_c_robustness.log
+ A logs/67_sensitivity.log
+ A logs/81_c2_.log
+ A logs/r54_crn_independent.log
+ A logs/r55_b2_no_clip.log
+ A logs/r56_b2_theta05.log
+ A logs/r57_b1b_mu07.log
+ A logs/r58_b1b_mu09.log
+ A logs/r59_c_n50.log
+ A logs/r60_c_n200.log
+ A logs/r61_c_n500.log
+ A logs/r62_c_er.log
+ A logs/r63_c_ba.log
+ A logs/r64_c_persona_B.log
+ A logs/r65_c_persona_C.log
+ A logs/r66_sens_S_10.log
+ A logs/r66_sens_S_15.log
+ A logs/r66_sens_S_25.log
+ A logs/r66_sens_initmean_03.log
+ A logs/r66_sens_initmean_05.log
+ A logs/r66_sens_initmean_07.log
+ A logs/r66_sens_initmean_085.log
+ A logs/r66_sens_knet_10.log
+ A logs/r66_sens_knet_2.log
+ A logs/r66_sens_knet_6.log
+ A logs/r66_sens_kreact_00.log
+ A logs/r66_sens_kreact_05.log
+ A logs/r66_sens_kreact_15.log
+ A logs/r66_sens_kreact_20.log
+ A logs/r66_sens_p_000.log
+ A logs/r66_sens_p_005.log
+ A logs/r66_sens_p_010.log
+ A logs/r66_sens_p_030.log
+ A logs/r66_sens_p_100.log
+ A logs/r66_sens_std_005.log
+ A logs/r66_sens_std_015.log
+ A logs/r66_sens_std_020.log
+ A runs/run_20261021_214837_2a85/checks/part.parquet
+ A runs/run_20261021_214837_2a85/manifest.json
+ A runs/run_20261021_214837_2a85/report/fig_ablation.png
+ A runs/run_20261021_214837_2a85/report/fig_clip.png
+ A runs/run_20261021_214837_2a85/report/fig_dose_response.png
+ A runs/run_20261021_214837_2a85/report/report.md
+ A runs/run_20261021_214837_2a85/summary/part.parquet
+ A runs/run_20261021_214837_bbf0/checks/part.parquet
+ A runs/run_20261021_214837_bbf0/manifest.json
+ A runs/run_20261021_214837_bbf0/report/fig_ablation.png
+ A runs/run_20261021_214837_bbf0/report/fig_clip.png
+ A runs/run_20261021_214837_bbf0/report/fig_dose_response.png
+ A runs/run_20261021_214837_bbf0/report/report.md
+ A runs/run_20261021_214837_bbf0/summary/part.parquet
+ A runs/run_20261021_222255_7ac7/checks/part.parquet
+ A runs/run_20261021_222255_7ac7/manifest.json
+ A runs/run_20261021_222255_7ac7/report/fig_ablation.png
+ A runs/run_20261021_222255_7ac7/report/fig_clip.png
+ A runs/run_20261021_222255_7ac7/report/fig_dose_response.png
+ A runs/run_20261021_222255_7ac7/report/report.md
+ A runs/run_20261021_222255_7ac7/summary/part.parquet
+ A runs/run_20261021_222255_b12c/checks/part.parquet
+ A runs/run_20261021_222255_b12c/manifest.json
+ A runs/run_20261021_222255_b12c/report/fig_ablation.png
+ A runs/run_20261021_222255_b12c/report/fig_clip.png
+ A runs/run_20261021_222255_b12c/report/fig_dose_response.png
+ A runs/run_20261021_222255_b12c/report/report.md
+ A runs/run_20261021_222255_b12c/summary/part.parquet
+ A runs/run_20261021_222255_c081/checks/part.parquet
+ A runs/run_20261021_222255_c081/manifest.json
+ A runs/run_20261021_222255_c081/report/fig_ablation.png
+ A runs/run_20261021_222255_c081/report/fig_clip.png
+ A runs/run_20261021_222255_c081/report/fig_dose_response.png
+ A runs/run_20261021_222255_c081/report/report.md
+ A runs/run_20261021_222255_c081/summary/part.parquet
+ A runs/run_20261021_223419_1a04/checks/part.parquet
+ A runs/run_20261021_223419_1a04/manifest.json
+ A runs/run_20261021_223419_1a04/report/fig_ablation.png
+ A runs/run_20261021_223419_1a04/report/fig_clip.png
+ A runs/run_20261021_223419_1a04/report/fig_dose_response.png
+ A runs/run_20261021_223419_1a04/report/report.md
+ A runs/run_20261021_223419_1a04/summary/part.parquet
+ A runs/run_20261021_223419_6b62/checks/part.parquet
+ A runs/run_20261021_223419_6b62/manifest.json
+ A runs/run_20261021_223419_6b62/report/fig_ablation.png
+ A runs/run_20261021_223419_6b62/report/fig_clip.png
+ A runs/run_20261021_223419_6b62/report/fig_dose_response.png
+ A runs/run_20261021_223419_6b62/report/report.md
+ A runs/run_20261021_223419_6b62/summary/part.parquet
+ A runs/run_20261021_223419_a9b7/checks/part.parquet
+ A runs/run_20261021_223419_a9b7/manifest.json
+ A runs/run_20261021_223419_a9b7/report/fig_ablation.png
+ A runs/run_20261021_223419_a9b7/report/fig_clip.png
+ A runs/run_20261021_223419_a9b7/report/fig_dose_response.png
+ A runs/run_20261021_223419_a9b7/report/report.md
+ A runs/run_20261021_223419_a9b7/summary/part.parquet
+ A runs/run_20261021_223419_b9d3/checks/part.parquet
+ A runs/run_20261021_223419_b9d3/manifest.json
+ A runs/run_20261021_223419_b9d3/report/fig_ablation.png
+ A runs/run_20261021_223419_b9d3/report/fig_clip.png
+ A runs/run_20261021_223419_b9d3/report/fig_dose_response.png
+ A runs/run_20261021_223419_b9d3/report/report.md
+ A runs/run_20261021_223419_b9d3/summary/part.parquet
+ A runs/run_20261021_224103_60bd/checks/part.parquet
+ A runs/run_20261021_224103_60bd/manifest.json
+ A runs/run_20261021_224103_60bd/report/fig_ablation.png
+ A runs/run_20261021_224103_60bd/report/fig_clip.png
+ A runs/run_20261021_224103_60bd/report/fig_dose_response.png
+ A runs/run_20261021_224103_60bd/report/report.md
+ A runs/run_20261021_224103_60bd/summary/part.parquet
+ A runs/run_20261021_224103_d2b1/checks/part.parquet
+ A runs/run_20261021_224103_d2b1/manifest.json
+ A runs/run_20261021_224103_d2b1/report/fig_ablation.png
+ A runs/run_20261021_224103_d2b1/report/fig_clip.png
+ A runs/run_20261021_224103_d2b1/report/fig_dose_response.png
+ A runs/run_20261021_224103_d2b1/report/report.md
+ A runs/run_20261021_224103_d2b1/summary/part.parquet
+ A runs/run_20261021_224103_e7dd/checks/part.parquet
+ A runs/run_20261021_224103_e7dd/manifest.json
+ A runs/run_20261021_224103_e7dd/report/fig_ablation.png
+ A runs/run_20261021_224103_e7dd/report/fig_clip.png
+ A runs/run_20261021_224103_e7dd/report/fig_dose_response.png
+ A runs/run_20261021_224103_e7dd/report/report.md
+ A runs/run_20261021_224103_e7dd/summary/part.parquet
+ A runs/run_20261021_224103_f1aa/checks/part.parquet
+ A runs/run_20261021_224103_f1aa/manifest.json
+ A runs/run_20261021_224103_f1aa/report/fig_ablation.png
+ A runs/run_20261021_224103_f1aa/report/fig_clip.png
+ A runs/run_20261021_224103_f1aa/report/fig_dose_response.png
+ A runs/run_20261021_224103_f1aa/report/report.md
+ A runs/run_20261021_224103_f1aa/summary/part.parquet
+ A runs/run_20261021_225544_0540/checks/part.parquet
+ A runs/run_20261021_225544_0540/manifest.json
+ A runs/run_20261021_225544_0540/report/fig_ablation.png
+ A runs/run_20261021_225544_0540/report/fig_clip.png
+ A runs/run_20261021_225544_0540/report/fig_dose_response.png
+ A runs/run_20261021_225544_0540/report/report.md
+ A runs/run_20261021_225544_0540/summary/part.parquet
+ A runs/run_20261021_225544_5234/checks/part.parquet
+ A runs/run_20261021_225544_5234/manifest.json
+ A runs/run_20261021_225544_5234/report/fig_ablation.png
+ A runs/run_20261021_225544_5234/report/fig_clip.png
+ A runs/run_20261021_225544_5234/report/fig_dose_response.png
+ A runs/run_20261021_225544_5234/report/report.md
+ A runs/run_20261021_225544_5234/summary/part.parquet
+ A runs/run_20261021_225544_7be1/checks/part.parquet
+ A runs/run_20261021_225544_7be1/manifest.json
+ A runs/run_20261021_225544_7be1/report/fig_ablation.png
+ A runs/run_20261021_225544_7be1/report/fig_clip.png
+ A runs/run_20261021_225544_7be1/report/fig_dose_response.png
+ A runs/run_20261021_225544_7be1/report/report.md
+ A runs/run_20261021_225544_7be1/summary/part.parquet
+ A runs/run_20261021_225725_02ed/checks/part.parquet
+ A runs/run_20261021_225725_02ed/manifest.json
+ A runs/run_20261021_225725_02ed/report/fig_ablation.png
+ A runs/run_20261021_225725_02ed/report/fig_clip.png
+ A runs/run_20261021_225725_02ed/report/fig_dose_response.png
+ A runs/run_20261021_225725_02ed/report/report.md
+ A runs/run_20261021_225725_02ed/summary/part.parquet
+ A runs/run_20261021_225725_3ca5/checks/part.parquet
+ A runs/run_20261021_225725_3ca5/manifest.json
+ A runs/run_20261021_225725_3ca5/report/fig_ablation.png
+ A runs/run_20261021_225725_3ca5/report/fig_clip.png
+ A runs/run_20261021_225725_3ca5/report/fig_dose_response.png
+ A runs/run_20261021_225725_3ca5/report/report.md
+ A runs/run_20261021_225725_3ca5/summary/part.parquet
+ A runs/run_20261021_225850_2a41/checks/part.parquet
+ A runs/run_20261021_225850_2a41/manifest.json
+ A runs/run_20261021_225850_2a41/report/fig_ablation.png
+ A runs/run_20261021_225850_2a41/report/fig_clip.png
+ A runs/run_20261021_225850_2a41/report/fig_dose_response.png
+ A runs/run_20261021_225850_2a41/report/report.md
+ A runs/run_20261021_225850_2a41/summary/part.parquet
+ A runs/run_20261021_225911_2f7e/checks/part.parquet
+ A runs/run_20261021_225911_2f7e/manifest.json
+ A runs/run_20261021_225911_2f7e/report/fig_ablation.png
+ A runs/run_20261021_225911_2f7e/report/fig_clip.png
+ A runs/run_20261021_225911_2f7e/report/fig_dose_response.png
+ A runs/run_20261021_225911_2f7e/report/report.md
+ A runs/run_20261021_225911_2f7e/summary/part.parquet
+ A runs/run_20261021_225912_f32e/checks/part.parquet
+ A runs/run_20261021_225912_f32e/manifest.json
+ A runs/run_20261021_225912_f32e/report/fig_ablation.png
+ A runs/run_20261021_225912_f32e/report/fig_clip.png
+ A runs/run_20261021_225912_f32e/report/fig_dose_response.png
+ A runs/run_20261021_225912_f32e/report/report.md
+ A runs/run_20261021_225912_f32e/summary/part.parquet
+ A runs/run_20261021_230038_e7cc/checks/part.parquet
+ A runs/run_20261021_230038_e7cc/manifest.json
+ A runs/run_20261021_230038_e7cc/report/fig_ablation.png
+ A runs/run_20261021_230038_e7cc/report/fig_clip.png
+ A runs/run_20261021_230038_e7cc/report/fig_dose_response.png
+ A runs/run_20261021_230038_e7cc/report/report.md
+ A runs/run_20261021_230038_e7cc/summary/part.parquet
+ A runs/run_20261021_230100_0359/checks/part.parquet
+ A runs/run_20261021_230100_0359/manifest.json
+ A runs/run_20261021_230100_0359/report/fig_ablation.png
+ A runs/run_20261021_230100_0359/report/fig_clip.png
+ A runs/run_20261021_230100_0359/report/fig_dose_response.png
+ A runs/run_20261021_230100_0359/report/report.md
+ A runs/run_20261021_230100_0359/summary/part.parquet
+ A runs/run_20261021_230101_be65/checks/part.parquet
+ A runs/run_20261021_230101_be65/manifest.json
+ A runs/run_20261021_230101_be65/report/fig_ablation.png
+ A runs/run_20261021_230101_be65/report/fig_clip.png
+ A runs/run_20261021_230101_be65/report/fig_dose_response.png
+ A runs/run_20261021_230101_be65/report/report.md
+ A runs/run_20261021_230101_be65/summary/part.parquet
+ A runs/run_20261021_230234_3e81/checks/part.parquet
+ A runs/run_20261021_230234_3e81/manifest.json
+ A runs/run_20261021_230234_3e81/report/fig_ablation.png
+ A runs/run_20261021_230234_3e81/report/fig_clip.png
+ A runs/run_20261021_230234_3e81/report/fig_dose_response.png
+ A runs/run_20261021_230234_3e81/report/report.md
+ A runs/run_20261021_230234_3e81/summary/part.parquet
+ A runs/run_20261021_230254_bbb2/checks/part.parquet
+ A runs/run_20261021_230254_bbb2/manifest.json
+ A runs/run_20261021_230254_bbb2/report/fig_ablation.png
+ A runs/run_20261021_230254_bbb2/report/fig_clip.png
+ A runs/run_20261021_230254_bbb2/report/fig_dose_response.png
+ A runs/run_20261021_230254_bbb2/report/report.md
+ A runs/run_20261021_230254_bbb2/summary/part.parquet
+ A runs/run_20261021_230256_4e7d/checks/part.parquet
+ A runs/run_20261021_230256_4e7d/manifest.json
+ A runs/run_20261021_230256_4e7d/report/fig_ablation.png
+ A runs/run_20261021_230256_4e7d/report/fig_clip.png
+ A runs/run_20261021_230256_4e7d/report/fig_dose_response.png
+ A runs/run_20261021_230256_4e7d/report/report.md
+ A runs/run_20261021_230256_4e7d/summary/part.parquet
+ A runs/run_20261021_230436_0d2b/checks/part.parquet
+ A runs/run_20261021_230436_0d2b/manifest.json
+ A runs/run_20261021_230436_0d2b/report/fig_ablation.png
+ A runs/run_20261021_230436_0d2b/report/fig_clip.png
+ A runs/run_20261021_230436_0d2b/report/fig_dose_response.png
+ A runs/run_20261021_230436_0d2b/report/report.md
+ A runs/run_20261021_230436_0d2b/summary/part.parquet
+ A runs/run_20261021_230459_e7af/checks/part.parquet
+ A runs/run_20261021_230459_e7af/manifest.json
+ A runs/run_20261021_230459_e7af/report/fig_ablation.png
+ A runs/run_20261021_230459_e7af/report/fig_clip.png
+ A runs/run_20261021_230459_e7af/report/fig_dose_response.png
+ A runs/run_20261021_230459_e7af/report/report.md
+ A runs/run_20261021_230459_e7af/summary/part.parquet
+ A runs/run_20261021_230504_d463/checks/part.parquet
+ A runs/run_20261021_230504_d463/manifest.json
+ A runs/run_20261021_230504_d463/report/fig_ablation.png
+ A runs/run_20261021_230504_d463/report/fig_clip.png
+ A runs/run_20261021_230504_d463/report/fig_dose_response.png
+ A runs/run_20261021_230504_d463/report/report.md
+ A runs/run_20261021_230504_d463/summary/part.parquet
+ A runs/run_20261021_230638_33ec/checks/part.parquet
+ A runs/run_20261021_230638_33ec/manifest.json
+ A runs/run_20261021_230638_33ec/report/fig_ablation.png
+ A runs/run_20261021_230638_33ec/report/fig_clip.png
+ A runs/run_20261021_230638_33ec/report/fig_dose_response.png
+ A runs/run_20261021_230638_33ec/report/report.md
+ A runs/run_20261021_230638_33ec/summary/part.parquet
+ A runs/run_20261021_230659_b454/checks/part.parquet
+ A runs/run_20261021_230659_b454/manifest.json
+ A runs/run_20261021_230659_b454/report/fig_ablation.png
+ A runs/run_20261021_230659_b454/report/fig_clip.png
+ A runs/run_20261021_230659_b454/report/fig_dose_response.png
+ A runs/run_20261021_230659_b454/report/report.md
+ A runs/run_20261021_230659_b454/summary/part.parquet
+ A runs/run_20261021_230702_8714/checks/part.parquet
+ A runs/run_20261021_230702_8714/manifest.json
+ A runs/run_20261021_230702_8714/report/fig_ablation.png
+ A runs/run_20261021_230702_8714/report/fig_clip.png
+ A runs/run_20261021_230702_8714/report/fig_dose_response.png
+ A runs/run_20261021_230702_8714/report/report.md
+ A runs/run_20261021_230702_8714/summary/part.parquet
+ A runs/run_20261021_230827_48b1/checks/part.parquet
+ A runs/run_20261021_230827_48b1/manifest.json
+ A runs/run_20261021_230827_48b1/report/fig_ablation.png
+ A runs/run_20261021_230827_48b1/report/fig_clip.png
+ A runs/run_20261021_230827_48b1/report/fig_dose_response.png
+ A runs/run_20261021_230827_48b1/report/report.md
+ A runs/run_20261021_230827_48b1/summary/part.parquet
+ A runs/run_20261021_230845_6df9/checks/part.parquet
+ A runs/run_20261021_230845_6df9/manifest.json
+ A runs/run_20261021_230845_6df9/report/fig_ablation.png
+ A runs/run_20261021_230845_6df9/report/fig_clip.png
+ A runs/run_20261021_230845_6df9/report/fig_dose_response.png
+ A runs/run_20261021_230845_6df9/report/report.md
+ A runs/run_20261021_230845_6df9/summary/part.parquet
+ A runs/run_20261021_230847_9d1b/checks/part.parquet
+ A runs/run_20261021_230847_9d1b/manifest.json
+ A runs/run_20261021_230847_9d1b/report/fig_ablation.png
+ A runs/run_20261021_230847_9d1b/report/fig_clip.png
+ A runs/run_20261021_230847_9d1b/report/fig_dose_response.png
+ A runs/run_20261021_230847_9d1b/report/report.md
+ A runs/run_20261021_230847_9d1b/summary/part.parquet
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/e2_decompose_d.py
+ M scripts/export_schema_csv.py
+ A scripts/hive.py
+ M scripts/neighbor_invariance_check.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/test_analysis.py
+ A tests/test_experiment.py
+?? artifacts/e1_bias_w1.00.md
+?? artifacts/e2_decompose_d_ext.csv
+?? artifacts/e2_decompose_d_ext_confirm.csv
+?? artifacts/e3_near_threshold.csv
+?? artifacts/e3_near_threshold_confirm.csv
+?? artifacts/e3_theta_share_table.tex
+?? artifacts/peak_plateau.csv
+?? artifacts/peak_plateau_confirm.csv
+?? artifacts/peak_sweep.csv
+?? artifacts/peak_sweep_confirm.csv
+?? artifacts/peak_sweep_summary.csv
+?? artifacts/peak_sweep_summary_confirm.csv
+?? configs/peak_mu_m010.yaml
+?? configs/peak_mu_p010.yaml
+?? configs/peak_nu20.yaml
+?? configs/peak_nu5.yaml
+?? configs/peak_nu50.yaml
+?? configs/persona_A_mu_m010.yaml
+?? configs/persona_A_mu_p010.yaml
+?? configs/scenario2_20point.yaml
+?? latex/
+?? logs/70_near_threshold_seeds0-29.log
+?? logs/71_near_threshold_seeds60-89.log
+?? logs/72_e2a.log
+?? logs/73_e2b.log
+?? logs/74_e2_decompose_d_ext_seeds0-29.log
+?? logs/75_e2_decompose_d_ext_seeds60-89.log
+?? logs/80_peak_a.log
+?? logs/84_peak_b.log
+?? logs/85_peak_c.log
+?? logs/86_peak_sweep_seeds0-29.log
+?? logs/87_peak_sweep_seeds60-89.log
+?? logs/88_verify_invariants.log
+?? logs/89_verify_invariants_seeds30.log
+?? logs/90_verify_invariants_seeds30_20261028.log
+?? logs/91_scenario20_explore.log
+?? logs/92_scenario20_confirm.log
+?? logs/93_pytest_20261029.log
+?? logs/94_verify_fj_30seeds_20261029.log
+?? logs/95_neighbor_inv_30seeds_20261029.log
+?? out/_gen_d_tables.py
+?? out/_mono_detail.py
+?? out/_mono_scan.py
+?? runs/run_20261026_165332_3169/
+?? runs/run_20261026_165556_341f/
+?? runs/run_20261026_165556_a8ef/
+?? runs/run_20261026_165709_a871/
+?? runs/run_20261026_165710_0ea4/
+?? runs/run_20261026_165824_1f5f/
+?? runs/run_20261026_165825_5e3c/
+?? runs/run_20261026_165940_fb5c/
+?? runs/run_20261026_170501_03cf/
+?? runs/run_20261026_170501_59d5/
+?? runs/run_20261026_170501_7db5/
+?? runs/run_20261026_171047_7eee/
+?? runs/run_20261026_171049_3512/
+?? runs/run_20261026_171052_2436/
+?? runs/run_20261026_171648_7cd5/
+?? runs/run_20261026_171653_6c2b/
+?? runs/run_20261026_171658_4135/
+?? runs/run_20261026_172321_ae2d/
+?? runs/run_20261026_172323_541b/
+?? runs/run_20261028_141015_7d9e/
+?? runs/run_20261028_141710_fb5a/
+?? scripts/insert_thesis_fragment.py
+?? scripts/near_threshold.py
+?? scripts/peak_plateau.py
+?? scripts/peak_sweep.py
+------------------------------------------------------------------------------------------------
+================================================================================
+近傍不変性の検査: ABL-SNS+ALPHA は近傍非依存 / none は近傍に依存 (discriminating)
+config=configs/default.yaml seeds=0..29 W=0.5
+================================================================================
+
+[INVARIANCE] ABL-SNS+ALPHA: 近傍を変えても SNS_ALPHA 軌跡・結果が不変
+  max|ΔO| (全軌跡)     = 0.000e+00  (0 であるべき)
+  max|ΔO| (評価時点)   = 0.000e+00  (0 であるべき)
+  max|Δ賛成率|          = 0.000e+00  (0 であるべき)
+  t_conv 不一致シード数 = 0 / 30
+  [PASS] NEIGHBOR_INVARIANT_IN_BOTH_ZERO: 近傍トポロジーの変化が SNS_ALPHA 結果に伝播しない
+
+[DISCRIMINATING] none: 対照として近傍差し替えで結果が変わること
+  max|ΔO| (全軌跡)  = 1.997e-01  (>0 であるべき)
+  max|Δ賛成率|       = 1.000e-02  (>0 であるべき)
+  [PASS] NEIGHBOR_SENSITIVE_IN_NONE: 検査が自明でなく近傍の影響を捉えている
+
+総合: PASS

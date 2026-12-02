@@ -1,0 +1,64 @@
+{
+  "run_id": "run_20261021_225912_f32e",
+  "schema_version": 1,
+  "status": "completed",
+  "config": {
+    "model": {
+      "S": 2.5,
+      "k_react": 1.0,
+      "T_max": 500,
+      "T_min": 10,
+      "eps": 0.0001,
+      "clip_R": true
+    },
+    "network": {
+      "n": 100,
+      "k": 4,
+      "p": 0.15,
+      "max_tries": 100,
+      "kind": "ws"
+    },
+    "init_opinion": {
+      "mean": 0.8,
+      "std": 0.1
+    },
+    "personas": {
+      "table": "persona_A",
+      "concentration_nu": 10.0,
+      "theta_react_override": null,
+      "table_path": "/home/manaka/jasmin_sns/configs/persona_A.yaml"
+    },
+    "experiment": {
+      "master_seed_start": 0,
+      "n_seeds": 30,
+      "W_values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "ablation_conditions": [
+        "none"
+      ]
+    },
+    "stopping": {
+      "update_mode": "gauss_seidel"
+    },
+    "metrics": {
+      "theta": 0.5,
+      "bootstrap_B": 10000,
+      "bootstrap_seed": 12345
+    },
+    "logging": {
+      "log_every": 5,
+      "debug_terms": false
+    },
+    "warnings": [
+      "model.S=2.5 は推奨範囲(0<S<=2)を超えている。無刺激時にも自発的分極が生じるレジームとして扱う (regime: bistable, A3)。"
+    ],
+    "source_path": "configs/sens_S_25.yaml"
+  },
+  "warnings": [
+    "model.S=2.5 は推奨範囲(0<S<=2)を超えている。無刺激時にも自発的分極が生じるレジームとして扱う (regime: bistable, A3)。"
+  ],
+  "failed_pairs": []
+}

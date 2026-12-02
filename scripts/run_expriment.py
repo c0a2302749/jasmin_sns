@@ -29,6 +29,18 @@ def main() -> None:
         default="runs",
         help="出力基本ディレクトリ (既定: runs/)",
     )
+    parser.add_argument(
+        "--seed-start",
+        type=int,
+        default=None,
+        help="experiment.master_seed_start の上書き (例: 60)",
+    )
+    parser.add_argument(
+        "--n-seeds",
+        type=int,
+        default=None,
+        help="experiment.n_seeds の上書き (例: 30)",
+    )
     args = parser.parse_args()
 
     config_path = Path(args.config)
@@ -38,6 +50,18 @@ def main() -> None:
 
     print(f"設定ファイルを読み込んでいます: {config_path}")
     config = load(config_path)
+
+    if args.seed_start is not None or args.n_seeds is not None:
+        from dataclasses import replace
+
+        exp = config.experiment
+        if args.seed_start is not None:
+            exp = replace(exp, master_seed_start=args.seed_start)
+        if args.n_seeds is not None:
+            exp = replace(exp, n_seeds=args.n_seeds)
+        config = replace(config, experiment=exp)
+        print(f"シード範囲を上書きしました: seeds {exp.master_seed_start}.."
+              f"{exp.master_seed_start + exp.n_seeds - 1}")
     
     # 実行前に設定のバリデーション警告をユーザーに提示する
     for w in config.warnings:

@@ -1,0 +1,192 @@
+commit=e44dcf32c4a9c19ae5d53caf62eae1665ea4584f DIRTY
+config=-
+uncommitted:
+M .gitignore
+ M AGENTS.md
+ D artifacts/hashes_3f86_seeds60-89.json
+ D artifacts/hashes_e4bd_seeds0-29.json
+ D artifacts/schema_summary_seeds0-29_e4bd.csv
+ D artifacts/schema_summary_seeds60-89_3f86.csv
+ M configs/MAIN_EXPERIMENT_NOTE.txt
+ M configs/default.yaml
+ M configs/default_W6.yaml
+ M configs/main_o0_080.yaml
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/export_schema_csv.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/config.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/conftest.py
+ M tests/test_analysis.py
+ M tests/test_config.py
+ M tests/test_world.py
+?? artifacts/README.md
+?? artifacts/hashes_2a85_seeds60-89.json
+?? artifacts/hashes_bbf0_seeds0-29.json
+?? artifacts/legacy/
+?? artifacts/schema_summary_seeds0-29_bbf0.csv
+?? artifacts/schema_summary_seeds60-89_2a85.csv
+?? configs/b1b_mu07.yaml
+?? configs/b1b_mu09.yaml
+?? configs/b2_no_clip.yaml
+?? configs/b2_theta05.yaml
+?? configs/c_ba.yaml
+?? configs/c_er.yaml
+?? configs/c_n200.yaml
+?? configs/c_n50.yaml
+?? configs/c_n500.yaml
+?? configs/c_persona_B.yaml
+?? configs/c_persona_C.yaml
+?? configs/crn_independent.yaml
+?? configs/main_o0_080_grid.yaml
+?? configs/sens_S_10.yaml
+?? configs/sens_S_15.yaml
+?? configs/sens_S_25.yaml
+?? configs/sens_initmean_03.yaml
+?? configs/sens_initmean_05.yaml
+?? configs/sens_initmean_07.yaml
+?? configs/sens_initmean_085.yaml
+?? configs/sens_knet_10.yaml
+?? configs/sens_knet_2.yaml
+?? configs/sens_knet_6.yaml
+?? configs/sens_kreact_00.yaml
+?? configs/sens_kreact_05.yaml
+?? configs/sens_kreact_15.yaml
+?? configs/sens_kreact_20.yaml
+?? configs/sens_p_000.yaml
+?? configs/sens_p_005.yaml
+?? configs/sens_p_010.yaml
+?? configs/sens_p_030.yaml
+?? configs/sens_p_100.yaml
+?? configs/sens_std_005.yaml
+?? configs/sens_std_015.yaml
+?? configs/sens_std_020.yaml
+?? logs/50_grid_runner.log
+?? logs/50_main_grid_seeds0-29.log
+?? logs/51_main_grid_seeds60-89.log
+?? logs/52_report_seeds0-29.log
+?? logs/53_report_seeds60-89.log
+?? logs/54_run_rest.log
+?? logs/60_decompose_seeds60-89.log
+?? logs/61_compare_crn.log
+?? logs/62_b1.log
+?? logs/63_ci_emaj.log
+?? logs/64_emaj_rates.log
+?? logs/65_b2.log
+?? logs/66_c_robustness.log
+?? logs/67_sensitivity.log
+?? logs/r54_crn_independent.log
+?? logs/r55_b2_no_clip.log
+?? logs/r56_b2_theta05.log
+?? logs/r57_b1b_mu07.log
+?? logs/r58_b1b_mu09.log
+?? logs/r59_c_n50.log
+?? logs/r60_c_n200.log
+?? logs/r61_c_n500.log
+?? logs/r62_c_er.log
+?? logs/r63_c_ba.log
+?? logs/r64_c_persona_B.log
+?? logs/r65_c_persona_C.log
+?? logs/r66_sens_S_10.log
+?? logs/r66_sens_S_15.log
+?? logs/r66_sens_S_25.log
+?? logs/r66_sens_initmean_03.log
+?? logs/r66_sens_initmean_05.log
+?? logs/r66_sens_initmean_07.log
+?? logs/r66_sens_initmean_085.log
+?? logs/r66_sens_knet_10.log
+?? logs/r66_sens_knet_2.log
+?? logs/r66_sens_knet_6.log
+?? logs/r66_sens_kreact_00.log
+?? logs/r66_sens_kreact_05.log
+?? logs/r66_sens_kreact_15.log
+?? logs/r66_sens_kreact_20.log
+?? logs/r66_sens_p_000.log
+?? logs/r66_sens_p_005.log
+?? logs/r66_sens_p_010.log
+?? logs/r66_sens_p_030.log
+?? logs/r66_sens_p_100.log
+?? logs/r66_sens_std_005.log
+?? logs/r66_sens_std_015.log
+?? logs/r66_sens_std_020.log
+?? runs/run_20261021_214837_2a85/
+?? runs/run_20261021_214837_bbf0/
+?? runs/run_20261021_222255_7ac7/
+?? runs/run_20261021_222255_b12c/
+?? runs/run_20261021_222255_c081/
+?? runs/run_20261021_223419_1a04/
+?? runs/run_20261021_223419_6b62/
+?? runs/run_20261021_223419_a9b7/
+?? runs/run_20261021_223419_b9d3/
+?? runs/run_20261021_224103_60bd/
+?? runs/run_20261021_224103_d2b1/
+?? runs/run_20261021_224103_e7dd/
+?? runs/run_20261021_224103_f1aa/
+?? runs/run_20261021_225544_0540/
+?? runs/run_20261021_225544_5234/
+?? runs/run_20261021_225544_7be1/
+?? runs/run_20261021_225725_02ed/
+?? runs/run_20261021_225725_3ca5/
+?? runs/run_20261021_225850_2a41/
+?? runs/run_20261021_225911_2f7e/
+?? runs/run_20261021_225912_f32e/
+?? runs/run_20261021_230038_e7cc/
+?? runs/run_20261021_230100_0359/
+?? runs/run_20261021_230101_be65/
+?? runs/run_20261021_230234_3e81/
+?? runs/run_20261021_230254_bbb2/
+?? runs/run_20261021_230256_4e7d/
+?? runs/run_20261021_230436_0d2b/
+?? runs/run_20261021_230459_e7af/
+?? runs/run_20261021_230504_d463/
+?? runs/run_20261021_230638_33ec/
+?? runs/run_20261021_230659_b454/
+?? runs/run_20261021_230702_8714/
+?? runs/run_20261021_230827_48b1/
+?? runs/run_20261021_230845_6df9/
+?? runs/run_20261021_230847_9d1b/
+?? scripts/hive.py
+?? tests/test_experiment.py
+sens hive runs=baseline=0.8=runs/run_20261021_214837_2a85,initmean=0.3=runs/run_20261021_225544_7be1,initmean=0.5=runs/run_20261021_225544_5234,initmean=0.7=runs/run_20261021_225725_02ed,initmean=0.85=runs/run_20261021_225725_3ca5,S=1.0=runs/run_20261021_225850_2a41,S=1.5=runs/run_20261021_225911_2f7e,S=2.5=runs/run_20261021_225912_f32e,k_react=0.0=runs/run_20261021_230038_e7cc,k_react=0.5=runs/run_20261021_230100_0359,k_react=1.5=runs/run_20261021_230101_be65,k_react=2.0=runs/run_20261021_230234_3e81,knet=2=runs/run_20261021_230254_bbb2,knet=6=runs/run_20261021_230256_4e7d,knet=10=runs/run_20261021_230436_0d2b,p=0.00=runs/run_20261021_230459_e7af,p=0.05=runs/run_20261021_230504_d463,p=0.10=runs/run_20261021_230638_33ec,p=0.30=runs/run_20261021_230659_b454,p=1.00=runs/run_20261021_230702_8714,std=0.05=runs/run_20261021_230827_48b1,std=0.15=runs/run_20261021_230845_6df9,std=0.20=runs/run_20261021_230847_9d1b
+------------------------------------------------------------------------------------------------
+========================================================================================================================
+感度分析 (hive)
+基準: E_rate(0.5)<0 の向き + ABL-SYS ゼロ + 非単調(対ペア差が負に有意)
+========================================================================================================================
+  条件            E(0.5)    E(1.0)    ctrl率  向き負?  非単調?  d=E.5-E1.0 [95%CI]       ABL-SYSゼロ?
+  baseline=0.8     -0.19900  -0.11367  0.489  Y      Y       -0.08533 [-0.09600,-0.07567]  Y
+  initmean=0.3     -0.00033  -0.00033  0.000  Y      n       +0.00000 [+0.00000,+0.00000]  -
+  initmean=0.5     -0.02567  -0.01633  0.031  Y      Y       -0.00933 [-0.01333,-0.00567]  -
+  initmean=0.7     -0.21533  -0.10933  0.351  Y      Y       -0.10600 [-0.11567,-0.09667]  -
+  initmean=0.85    -0.18267  -0.10900  0.533  Y      Y       -0.07367 [-0.08133,-0.06600]  -
+  S=1.0            -0.15167  -0.06833  0.484  Y      Y       -0.08333 [-0.09233,-0.07400]  -
+  S=1.5            -0.18700  -0.09933  0.490  Y      Y       -0.08767 [-0.09700,-0.07867]  -
+  S=2.5            -0.22167  -0.12667  0.495  Y      Y       -0.09500 [-0.10600,-0.08433]  -
+  k_react=0.0      -0.23267  -0.26233  0.491  Y      n       +0.02967 [+0.02267,+0.03667]  -
+  k_react=0.5      -0.21833  -0.17600  0.491  Y      Y       -0.04233 [-0.04967,-0.03500]  -
+  k_react=1.5      -0.20200  -0.07233  0.491  Y      Y       -0.12967 [-0.14100,-0.11833]  -
+  k_react=2.0      -0.19767  -0.05067  0.491  Y      Y       -0.14700 [-0.15733,-0.13700]  -
+  knet=2           -0.20133  -0.12533  0.513  Y      Y       -0.07600 [-0.08533,-0.06700]  -
+  knet=6           -0.21867  -0.11967  0.490  Y      Y       -0.09900 [-0.10967,-0.08800]  -
+  knet=10          -0.22633  -0.11700  0.483  Y      Y       -0.10933 [-0.12133,-0.09700]  -
+  p=0.00           -0.20933  -0.11833  0.495  Y      Y       -0.09100 [-0.09967,-0.08267]  -
+  p=0.05           -0.20733  -0.11533  0.493  Y      Y       -0.09200 [-0.10067,-0.08333]  -
+  p=0.10           -0.20367  -0.11933  0.494  Y      Y       -0.08433 [-0.09233,-0.07633]  -
+  p=0.30           -0.20433  -0.11800  0.494  Y      Y       -0.08633 [-0.09533,-0.07767]  -
+  p=1.00           -0.19867  -0.11033  0.495  Y      Y       -0.08833 [-0.09767,-0.07967]  -
+  std=0.05         -0.19167  -0.11000  0.503  Y      Y       -0.08167 [-0.09033,-0.07267]  -
+  std=0.15         -0.20100  -0.11667  0.466  Y      Y       -0.08433 [-0.09400,-0.07467]  -
+  std=0.20         -0.17933  -0.10633  0.437  Y      Y       -0.07300 [-0.08133,-0.06500]  -

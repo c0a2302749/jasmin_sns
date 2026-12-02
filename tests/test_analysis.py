@@ -35,6 +35,8 @@ def test_report_make_writes_md_and_three_figs(tmp_path):
                 "T_star": 10, "t_conv_treat": 10, "t_conv_ctrl": 10,
                 "n_clipped_O0": 0, "n_clipped_R_treat": 0,
                 "n_clipped_R_ctrl": 0, "n_reactance_active": 0,
+                "rate_init": 0.99, "rate_ctrl": 0.5,
+                "rate_treat": 0.5, "mean_w_eff_treat": 0.5,
             })
             rows.append({**rows[-1], "ablation_condition": "ABL-SYS", "E_rate": 0.0})
     from io_.schema import SUMMARY_SCHEMA

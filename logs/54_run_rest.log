@@ -1,0 +1,69 @@
+[start] r54_crn_independent 22:22:52
+[start] r56_b2_theta05 22:22:52
+[start] r55_b2_no_clip 22:22:52
+[done ] r55_b2_no_clip rc=0 22:30:44
+[done ] r56_b2_theta05 rc=0 22:34:13
+[done ] r54_crn_independent rc=0 22:34:17
+[start] r59_c_n50 22:34:17
+[start] r58_b1b_mu09 22:34:17
+[start] r57_b1b_mu07 22:34:17
+[start] r60_c_n200 22:34:17
+[done ] r59_c_n50 rc=0 22:36:38
+[done ] r58_b1b_mu09 rc=0 22:37:28
+[done ] r57_b1b_mu07 rc=0 22:37:28
+[done ] r60_c_n200 rc=0 22:41:00
+[start] r62_c_er 22:41:00
+[start] r63_c_ba 22:41:00
+[start] r61_c_n500 22:41:00
+[start] r64_c_persona_B 22:41:00
+[done ] r64_c_persona_B rc=0 22:45:31
+[done ] r63_c_ba rc=0 22:45:31
+[done ] r62_c_er rc=0 22:45:36
+[done ] r61_c_n500 rc=0 22:55:42
+[start] r65_c_persona_C 22:55:42
+[start] r66_sens_initmean_03 22:55:42
+[start] r66_sens_initmean_05 22:55:42
+[done ] r66_sens_initmean_03 rc=0 22:57:23
+[start] r66_sens_initmean_07 22:57:23
+[done ] r66_sens_initmean_05 rc=0 22:57:23
+[start] r66_sens_initmean_085 22:57:23
+[done ] r65_c_persona_C rc=0 22:58:48
+[start] r66_sens_S_10 22:58:48
+[done ] r66_sens_initmean_07 rc=0 22:59:09
+[start] r66_sens_S_15 22:59:09
+[done ] r66_sens_initmean_085 rc=0 22:59:10
+[start] r66_sens_S_25 22:59:10
+[done ] r66_sens_S_10 rc=0 23:00:35
+[start] r66_sens_kreact_00 23:00:35
+[done ] r66_sens_S_15 rc=0 23:00:58
+[start] r66_sens_kreact_05 23:00:58
+[done ] r66_sens_S_25 rc=0 23:00:59
+[start] r66_sens_kreact_15 23:00:59
+[done ] r66_sens_kreact_00 rc=0 23:02:33
+[start] r66_sens_kreact_20 23:02:33
+[done ] r66_sens_kreact_05 rc=0 23:02:52
+[start] r66_sens_knet_2 23:02:52
+[done ] r66_sens_kreact_15 rc=0 23:02:53
+[start] r66_sens_knet_6 23:02:53
+[done ] r66_sens_kreact_20 rc=0 23:04:34
+[start] r66_sens_knet_10 23:04:34
+[done ] r66_sens_knet_2 rc=0 23:04:57
+[start] r66_sens_p_000 23:04:57
+[done ] r66_sens_knet_6 rc=0 23:05:01
+[start] r66_sens_p_005 23:05:01
+[done ] r66_sens_knet_10 rc=0 23:06:35
+[start] r66_sens_p_010 23:06:36
+[done ] r66_sens_p_000 rc=0 23:06:57
+[start] r66_sens_p_030 23:06:57
+[done ] r66_sens_p_005 rc=0 23:07:00
+[start] r66_sens_p_100 23:07:00
+[done ] r66_sens_p_010 rc=0 23:08:25
+[start] r66_sens_std_005 23:08:25
+[done ] r66_sens_p_030 rc=0 23:08:43
+[start] r66_sens_std_015 23:08:43
+[done ] r66_sens_p_100 rc=0 23:08:45
+[start] r66_sens_std_020 23:08:45
+[done ] r66_sens_std_005 rc=0 23:10:23
+[done ] r66_sens_std_015 rc=0 23:10:38
+[done ] r66_sens_std_020 rc=0 23:10:40
+ALL_RUNS_DONE

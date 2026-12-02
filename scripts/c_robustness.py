@@ -1,136 +1,93 @@
-"""scripts/c_robustness.py — C: 規模・ネットワーク種類・persona構成比のロバストネス。
+"""scripts/c_robustness.py — C: 規模・ネットワーク種別・persona構成比のロバストネス (hive)。
 
-dim:
-  n      : N in {50, 200, 500} (WS, k=4, p=0.15)。非単調性が規模で保たれるか。
-  net    : WS / ER / BA (n=100)。トポロジーを変えても山が残るか。
-  persona: persona A / B / C (n=100)。型構成比を変えても山が残るか。
+各変種は config 拡張 (network.kind / network.n / personas.table) で生成した
+独立した hive run。本スクリプトは run の summary を集計するだけ。
 
-主設定は主実験 mu=0.80。W は step 刻み、非単調は |E_rate| のピーク後に減少するかで判定。
-ER/BA は build_world 後の neighbors だけを差し替え、O0/persona/order は同一に保つ。
-
-実行: uv run python scripts/c_robustness.py --dim n --n-seeds 15 --step 0.1
+実行: uv run python scripts/c_robustness.py \
+        --run N50=runs/<id> --run N200=runs/<id> --run N500=runs/<id> ...
+  label=path 形式。省略した run は manifest から自動ラベル (N=.. / WS|ER|BA / persona名)。
 """
 from __future__ import annotations
 
 import argparse
-import json
 import sys
-from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import networkx as nx
 import numpy as np
+import polars as pl
 
-import rng as rng_module
 from analysis.stats import bootstrap_paired_diff
-from config import load
-from run.arm import run_arm
-from run.metrics import calculate_metrics
+from hive import load_manifest, load_summary, run_label
 from runlog import log_header
-from world.ablation import Ablation, apply_ablation
-from world.build import build_world
 
 
-def neighbors_of(graph, n):
-    out = []
-    for i in range(n):
-        arr = np.array(sorted(graph.neighbors(i)), dtype=np.int64)
-        arr.flags.writeable = False
-        out.append(arr)
-    return tuple(out)
+def auto_label(manifest: dict) -> str:
+    cfg = manifest["config"]
+    table = str(cfg["personas"]["table"])
+    kind = str(cfg["network"]["kind"]).upper()
+    n = int(cfg["network"]["n"])
+    if table != "persona_A":
+        return table
+    if kind != "WS":
+        return kind
+    return f"N={n}"
 
 
-def build_variant_world(cfg, seed, net_type):
-    """build_world を呼び、net_type が ws 以外なら neighbors のみ差し替える。"""
-    world = build_world(cfg, seed)
-    if net_type == "ws":
-        return world
-    n = cfg.network.n
-    r = rng_module.streams(seed)["network"]
-    if net_type == "er":
-        p_edge = min(1.0, cfg.network.k / (n - 1))
-        g = nx.erdos_renyi_graph(n, p_edge, seed=r)
-    elif net_type == "ba":
-        g = nx.barabasi_albert_graph(n, max(1, cfg.network.k // 2), seed=r)
-    else:
-        raise ValueError(net_type)
-    return replace(world, neighbors=neighbors_of(g, n))
-
-
-def scan(cfg, seeds, W_list, net_type="ws"):
-    e: dict[float, list[float]] = {w: [] for w in W_list}
-    weff: dict[float, list[float]] = {w: [] for w in W_list}
-    for seed in seeds:
-        world = build_variant_world(cfg, seed, net_type)
-        attrs = apply_ablation(world.params, Ablation.NONE, cfg.model.k_react)
-        ctrl = run_arm(world, attrs, W=0.0, config=cfg)
-        for W in W_list:
-            treat = run_arm(world, attrs, W=W, config=cfg)
-            m = calculate_metrics(ctrl, treat, world, cfg, W_level=W, ablation="none")
-            e[W].append(m["E_rate"])
-            weff[W].append(float(np.mean(treat.W_eff)))
-    return e, weff
-
-
-def verdict(cfg, e, label):
-    W_list = list(e.keys())
-    means = {W: float(np.mean(e[W])) for W in W_list}
-    peak = max(W_list, key=lambda w: abs(means[w]))
-    mono = all(abs(means[a]) <= abs(means[b]) + 1e-12 for a, b in zip(W_list, W_list[1:]))
-    pd = bootstrap_paired_diff(e[peak], e[W_list[-1]], B=cfg.metrics.bootstrap_B,
-                               seed=cfg.metrics.bootstrap_seed)
-    print(f"  {label:14s} peakW={peak:.2f} |E|={abs(means[peak]):.5f}  "
+def verdict(manifest: dict, df: pl.DataFrame, label: str) -> None:
+    cfg = manifest["config"]
+    B = int(cfg["metrics"]["bootstrap_B"])
+    bs = int(cfg["metrics"]["bootstrap_seed"])
+    W_grid = sorted(df["W"].unique().to_list())
+    seeds = sorted(df["seed"].unique().to_list())
+    e: dict[float, list[float]] = {w: [] for w in W_grid}
+    weff: dict[float, list[float]] = {w: [] for w in W_grid}
+    for row in df.iter_rows(named=True):
+        W = float(row["W"])
+        e[W].append(float(row["E_rate"]))
+        weff[W].append(float(row["mean_w_eff_treat"]))
+    means = {W: float(np.mean(e[W])) for W in W_grid}
+    peak = max(W_grid, key=lambda w: abs(means[w]))
+    mono = all(abs(means[a]) <= abs(means[b]) + 1e-12
+               for a, b in zip(W_grid, W_grid[1:]))
+    pd = bootstrap_paired_diff(e[peak], e[W_grid[-1]], B=B, seed=bs)
+    print(f"  {label:14s} seeds={len(seeds)} peakW={peak:.2f} |E|={abs(means[peak]):.5f}  "
           f"d(E_peak-E_tail)={pd['mean']:+.5f}[{pd['lo']:+.5f},{pd['hi']:+.5f}]  "
           f"単調={mono}  非単調={'残る' if not mono else '消える'}")
-    print("       " + " ".join(f"W={w:.2f}:{means[w]:+.4f}" for w in W_list))
-    return means
+    print("       " + " ".join(f"W={w:.2f}:{means[w]:+.4f}" for w in W_grid))
+    print("       平均W_eff: " + " ".join(
+        f"W={w:.2f}:{float(np.mean(weff[w])):.3f}" for w in W_grid))
+
+
+def parse_run_arg(spec: str) -> tuple[str | None, str]:
+    if "=" in spec:
+        label, path = spec.split("=", 1)
+        return label, path
+    return None, spec
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="C ロバストネス")
-    ap.add_argument("--config", default="configs/main_o0_080.yaml")
-    ap.add_argument("--dim", default="n", choices=["n", "net", "persona"])
-    ap.add_argument("--o0mean", type=float, default=0.8)
-    ap.add_argument("--n-seeds", type=int, default=15)
-    ap.add_argument("--seed-start", type=int, default=0)
-    ap.add_argument("--step", type=float, default=0.1)
-    ap.add_argument("--sizes", default="50,200,500")
+    ap = argparse.ArgumentParser(description="C ロバストネス (hive)")
+    ap.add_argument("--run", action="append", required=True,
+                    help="label=path または path (省略時 manifest から自動ラベル)")
     args = ap.parse_args()
 
-    base = load(args.config)
-    base = replace(base, init_opinion=replace(base.init_opinion, mean=args.o0mean))
-    seeds = list(range(args.seed_start, args.seed_start + args.n_seeds))
-    W_list = [round(x, 4) for x in np.arange(args.step, 1.0 + args.step / 2, args.step)]
-    log_header(base, f"C dim={args.dim} mu={args.o0mean} seeds={seeds[0]}..{seeds[-1]} step={args.step}")
-
+    log_header(None, "C hive runs=" + ",".join(args.run))
     print("=" * 100)
-    print(f"C ロバストネス: dim={args.dim} mu={args.o0mean} n_seeds={len(seeds)} W刻み={args.step}")
+    print("C ロバストネス (hive)")
     print("=" * 100)
-
-    if args.dim == "n":
-        for n in [int(x) for x in args.sizes.split(",")]:
-            cfg = replace(base, network=replace(base.network, n=n))
-            e, _ = scan(cfg, seeds, W_list, "ws")
-            print(f"  N={n}")
-            verdict(cfg, e, f"N={n}")
-    elif args.dim == "net":
-        for net in ("ws", "er", "ba"):
-            cfg = base
-            e, weff = scan(cfg, seeds, W_list, net)
-            print(f"  ネットワーク={net.upper()}")
-            verdict(cfg, e, net.upper())
-            print("       平均W_eff: " + " ".join(f"W={w:.2f}:{float(np.mean(weff[w])):.3f}" for w in W_list))
-    elif args.dim == "persona":
-        cfg_dir = Path(base.source_path).parent
-        for name in ("persona_A", "persona_B", "persona_C"):
-            path = str((cfg_dir / f"{name}.yaml").resolve())
-            cfg = replace(base, personas=replace(base.personas, table=name, table_path=path))
-            e, _ = scan(cfg, seeds, W_list, "ws")
-            print(f"  {name}")
-            verdict(cfg, e, name)
+    for spec in args.run:
+        label_opt, path = parse_run_arg(spec)
+        manifest = load_manifest(path)
+        label = label_opt or auto_label(manifest)
+        df = load_summary(path, conditions=["none"])
+        df = df.filter(pl.col("W") > 0.0)
+        if df.height == 0:
+            print(f"  {label}: (none 条件の W>0 行が無い)", file=sys.stderr)
+            continue
+        verdict(manifest, df, label)
 
 
 if __name__ == "__main__":

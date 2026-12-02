@@ -1,13 +1,14 @@
 """scripts/compare_crn.py — 共通乱数法 (CRN) の分散削減効果 (5.3.6)。
 
-実行: wsl bash -lc "cd ~/jasmin_sns && uv run python scripts/compare_crn.py --n-seeds 30"
-
-(a) 共通シード: 同一 world で ctrl(W=0)/treat(W) を実行し E_rate を算出。
-(b) 独立シード: ctrl は seed s、treat は seed perm[s] (1/2ずらし) の別 world
-    で実行し、rate_treat - rate_ctrl を算出 (ペア数は同数)。
-基準: (a) の標本分散 < (b) の標本分散 (不偏分散 ddof=1)。
-分散比には、対を保ったままのブートストラップ95%CIを添える
-（30シードでは標本ばらつきが大きいため）。
+実行: uv run python scripts/compare_crn.py --run-common runs/<run> --run-independent runs/<run2>
+  2本の hive run から summary だけを読み込み再計算しない。
+  共通 run: 通常実験 (seed s)。独立 run: 同一 config で --seed-start 1000 した
+  シード s+1000 の run。ペア結合は summary の rate 列で行う:
+    e_common(s)   = rate_treat_A(s)  - rate_ctrl_A(s)   (同一世界、pair T* で評価)
+    e_indep(s)    = rate_treat_B(s+1000) - rate_ctrl_A(s) (別世界、各 run の pair T*)
+  基準: var(e_common) < var(e_indep) (不偏分散 ddof=1)。
+  注: 旧再計算版は ctrl のみで T* を決めていたが、hive 版は run の pair T*
+  (A10) で評価する。比較の向きは変わらない。
 """
 from __future__ import annotations
 
@@ -21,17 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import numpy as np
+import polars as pl
 
-from config import load
-from run.arm import run_arm
-from run.metrics import t_star
+from hive import load_manifest, load_summary, run_label
 from runlog import log_header
-from world.ablation import Ablation, apply_ablation
-from world.build import build_world
 
-
-def rate_at(O_Tstar: np.ndarray, theta: float) -> float:
-    return float(np.mean(O_Tstar >= theta))
+INDEP_OFFSET = 1000
 
 
 def ratio_ci(e_common: list[float], e_indep: list[float], B: int, seed: int,
@@ -58,61 +54,65 @@ def ratio_ci(e_common: list[float], e_indep: list[float], B: int, seed: int,
     return float(lo), float(hi)
 
 
+def rates_by_seed(df: pl.DataFrame, W: float) -> dict[int, tuple[float, float]]:
+    """{seed: (rate_ctrl, rate_treat)} を (none, W) 行から返す。"""
+    sub = df.filter((pl.col("ablation_condition") == "none") & (pl.col("W") == W))
+    return {int(r["seed"]): (float(r["rate_ctrl"]), float(r["rate_treat"]))
+            for r in sub.iter_rows(named=True)}
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="共通乱数法の分散比較")
-    ap.add_argument("--config", default="configs/default.yaml")
-    ap.add_argument("--n-seeds", type=int, default=30)
-    ap.add_argument("--seed-start", type=int, default=0)
+    ap = argparse.ArgumentParser(description="共通乱数法の分散比較 (hive)")
+    ap.add_argument("--run-common", required=True, help="共通 run (通常の実験 run)")
+    ap.add_argument("--run-independent", required=True,
+                    help="独立 run (同一 config, --seed-start 1000)")
     args = ap.parse_args()
 
-    config = load(args.config)
-    theta = config.metrics.theta
-    seeds = list(range(args.seed_start, args.seed_start + args.n_seeds))
-    log_header(config, f"seeds={seeds[0]}..{seeds[-1]} ({len(seeds)}) theta={theta}")
-    W_list = [w for w in config.experiment.W_values if w > 0.0] or [0.5]
-    # 独立比較用の treat 側シードは ctrl 側と互いに素にする (P0: +15ずらしの重複を排除)。
-    # 確認用 30-59, 予約 60-89 と衝突しないよう +1000 をずらす。
-    INDEP_OFFSET = 1000
-    indep_seeds = [s + INDEP_OFFSET for s in seeds]
+    manifest = load_manifest(args.run_common)
+    config = manifest["config"]
+    B = int(config["metrics"]["bootstrap_B"])
+    bs = int(config["metrics"]["bootstrap_seed"])
+    log_header(None, f"common={run_label(args.run_common)} "
+                     f"independent={run_label(args.run_independent)}")
+
+    df_c = load_summary(args.run_common, conditions=["none"])
+    df_i = load_summary(args.run_independent, conditions=["none"])
+    W_list = sorted(w for w in df_c["W"].unique().to_list() if w > 0.0)
+    seeds_c = sorted(df_c["seed"].unique().to_list())
+    seeds_i = sorted(df_i["seed"].unique().to_list())
+    if len(seeds_c) != len(seeds_i):
+        print(f"エラー: シード数が不一致: common={len(seeds_c)} indep={len(seeds_i)}",
+              file=sys.stderr)
+        sys.exit(2)
 
     print("=" * 104)
-    print("(a)共通 vs (b)独立 の E_rate 標本分散の比較 (比にbootstrap 95%CI)")
-    print(f"seeds={seeds[0]}..{seeds[-1]} ({len(seeds)}) theta={theta} indep_offset={INDEP_OFFSET}")
+    print("(a)共通 vs (b)独立 の E_rate 横本分散の比較 (比にbootstrap 95%CI)")
+    print(f"common={run_label(args.run_common)} independent={run_label(args.run_independent)} "
+          f"seeds={seeds_c[0]}..{seeds_c[-1]} ({len(seeds_c)}) indep_offset={INDEP_OFFSET}")
     print("=" * 104)
     print("  W      var_common  var_indep   比[95%CI]              mean_common  mean_indep  判定")
     all_pass = True
     for W in W_list:
-        # 世界を事前構築 (共通・独立の両方に使う。独立側は互いに素なシード集合)
-        worlds = {s: build_world(config, s) for s in seeds}
-        worlds_indep = {s: build_world(config, s) for s in indep_seeds}
-        # (a) 共通
+        common_map = rates_by_seed(df_c, W)
+        indep_map = rates_by_seed(df_i, W)
         e_common: list[float] = []
-        for s in seeds:
-            w = worlds[s]
-            attrs = apply_ablation(w.params, Ablation.NONE, config.model.k_react)
-            ctrl = run_arm(w, attrs, W=0.0, config=config)
-            treat = run_arm(w, attrs, W=W, config=config)
-            t = t_star(ctrl, treat, config)
-            rc, rt = rate_at(ctrl.O[t], theta), rate_at(treat.O[t], theta)
-            e_common.append(rt - rc)
-        # (b) 独立: ctrl は seeds[i] の世界、treat は indep_seeds[i] の世界で
-        # それぞれ同一世界内の T* で評価した rate の差を取る。60世界は互いに素。
         e_indep: list[float] = []
-        for s_ctrl, s_treat in zip(seeds, indep_seeds):
-            w_c, w_t = worlds[s_ctrl], worlds_indep[s_treat]
-            a_c = apply_ablation(w_c.params, Ablation.NONE, config.model.k_react)
-            a_t = apply_ablation(w_t.params, Ablation.NONE, config.model.k_react)
-            ctrl_c = run_arm(w_c, a_c, W=0.0, config=config)
-            treat_t = run_arm(w_t, a_t, W=W, config=config)
-            # treat 側の rate は自身の世界での T* (ctrl_t との対) で評価する
-            ctrl_t = run_arm(w_t, a_t, W=0.0, config=config)
-            t_c = t_star(ctrl_c, ctrl_c, config)
-            t_t = t_star(ctrl_t, treat_t, config)
-            e_indep.append(rate_at(treat_t.O[t_t], theta) - rate_at(ctrl_c.O[t_c], theta))
-        vc = float(np.var(e_common, ddof=1)) if len(seeds) > 1 else 0.0
-        vi = float(np.var(e_indep, ddof=1)) if len(seeds) > 1 else 0.0
+        for s in seeds_c:
+            if s not in common_map or (s + INDEP_OFFSET) not in indep_map:
+                continue
+            rc, rt = common_map[s]
+            rc_i, rt_i = indep_map[s + INDEP_OFFSET]
+            e_common.append(rt - rc)
+            e_indep.append(rt_i - rc)
+        n = len(e_common)
+        if n < 2:
+            print(f"  {W:.2f}   (データ不足 n={n})")
+            all_pass = False
+            continue
+        vc = float(np.var(e_common, ddof=1))
+        vi = float(np.var(e_indep, ddof=1))
         ratio = vc / vi if vi > 0 else float("nan")
-        lo, hi = ratio_ci(e_common, e_indep, B=config.metrics.bootstrap_B, seed=config.metrics.bootstrap_seed)
+        lo, hi = ratio_ci(e_common, e_indep, B=B, seed=bs)
         ok = bool(vc < vi)
         all_pass &= ok
         print(f"  {W:.2f}   {vc:.6f}    {vi:.6f}    {ratio:.3f} [{lo:.3f},{hi:.3f}]  "

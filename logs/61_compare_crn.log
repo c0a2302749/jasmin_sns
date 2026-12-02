@@ -1,0 +1,184 @@
+commit=e44dcf32c4a9c19ae5d53caf62eae1665ea4584f DIRTY
+config=-
+uncommitted:
+M .gitignore
+ M AGENTS.md
+ D artifacts/hashes_3f86_seeds60-89.json
+ D artifacts/hashes_e4bd_seeds0-29.json
+ D artifacts/schema_summary_seeds0-29_e4bd.csv
+ D artifacts/schema_summary_seeds60-89_3f86.csv
+ M configs/MAIN_EXPERIMENT_NOTE.txt
+ M configs/default.yaml
+ M configs/default_W6.yaml
+ M configs/main_o0_080.yaml
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/export_schema_csv.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/config.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/conftest.py
+ M tests/test_analysis.py
+ M tests/test_config.py
+ M tests/test_world.py
+?? artifacts/README.md
+?? artifacts/hashes_2a85_seeds60-89.json
+?? artifacts/hashes_bbf0_seeds0-29.json
+?? artifacts/legacy/
+?? artifacts/schema_summary_seeds0-29_bbf0.csv
+?? artifacts/schema_summary_seeds60-89_2a85.csv
+?? configs/b1b_mu07.yaml
+?? configs/b1b_mu09.yaml
+?? configs/b2_no_clip.yaml
+?? configs/b2_theta05.yaml
+?? configs/c_ba.yaml
+?? configs/c_er.yaml
+?? configs/c_n200.yaml
+?? configs/c_n50.yaml
+?? configs/c_n500.yaml
+?? configs/c_persona_B.yaml
+?? configs/c_persona_C.yaml
+?? configs/crn_independent.yaml
+?? configs/main_o0_080_grid.yaml
+?? configs/sens_S_10.yaml
+?? configs/sens_S_15.yaml
+?? configs/sens_S_25.yaml
+?? configs/sens_initmean_03.yaml
+?? configs/sens_initmean_05.yaml
+?? configs/sens_initmean_07.yaml
+?? configs/sens_initmean_085.yaml
+?? configs/sens_knet_10.yaml
+?? configs/sens_knet_2.yaml
+?? configs/sens_knet_6.yaml
+?? configs/sens_kreact_00.yaml
+?? configs/sens_kreact_05.yaml
+?? configs/sens_kreact_15.yaml
+?? configs/sens_kreact_20.yaml
+?? configs/sens_p_000.yaml
+?? configs/sens_p_005.yaml
+?? configs/sens_p_010.yaml
+?? configs/sens_p_030.yaml
+?? configs/sens_p_100.yaml
+?? configs/sens_std_005.yaml
+?? configs/sens_std_015.yaml
+?? configs/sens_std_020.yaml
+?? logs/50_grid_runner.log
+?? logs/50_main_grid_seeds0-29.log
+?? logs/51_main_grid_seeds60-89.log
+?? logs/52_report_seeds0-29.log
+?? logs/53_report_seeds60-89.log
+?? logs/54_run_rest.log
+?? logs/60_decompose_seeds60-89.log
+?? logs/61_compare_crn.log
+?? logs/r54_crn_independent.log
+?? logs/r55_b2_no_clip.log
+?? logs/r56_b2_theta05.log
+?? logs/r57_b1b_mu07.log
+?? logs/r58_b1b_mu09.log
+?? logs/r59_c_n50.log
+?? logs/r60_c_n200.log
+?? logs/r61_c_n500.log
+?? logs/r62_c_er.log
+?? logs/r63_c_ba.log
+?? logs/r64_c_persona_B.log
+?? logs/r65_c_persona_C.log
+?? logs/r66_sens_S_10.log
+?? logs/r66_sens_S_15.log
+?? logs/r66_sens_S_25.log
+?? logs/r66_sens_initmean_03.log
+?? logs/r66_sens_initmean_05.log
+?? logs/r66_sens_initmean_07.log
+?? logs/r66_sens_initmean_085.log
+?? logs/r66_sens_knet_10.log
+?? logs/r66_sens_knet_2.log
+?? logs/r66_sens_knet_6.log
+?? logs/r66_sens_kreact_00.log
+?? logs/r66_sens_kreact_05.log
+?? logs/r66_sens_kreact_15.log
+?? logs/r66_sens_kreact_20.log
+?? logs/r66_sens_p_000.log
+?? logs/r66_sens_p_005.log
+?? logs/r66_sens_p_010.log
+?? logs/r66_sens_p_030.log
+?? logs/r66_sens_p_100.log
+?? logs/r66_sens_std_005.log
+?? logs/r66_sens_std_015.log
+?? logs/r66_sens_std_020.log
+?? runs/run_20261021_214837_2a85/
+?? runs/run_20261021_214837_bbf0/
+?? runs/run_20261021_222255_7ac7/
+?? runs/run_20261021_222255_b12c/
+?? runs/run_20261021_222255_c081/
+?? runs/run_20261021_223419_1a04/
+?? runs/run_20261021_223419_6b62/
+?? runs/run_20261021_223419_a9b7/
+?? runs/run_20261021_223419_b9d3/
+?? runs/run_20261021_224103_60bd/
+?? runs/run_20261021_224103_d2b1/
+?? runs/run_20261021_224103_e7dd/
+?? runs/run_20261021_224103_f1aa/
+?? runs/run_20261021_225544_0540/
+?? runs/run_20261021_225544_5234/
+?? runs/run_20261021_225544_7be1/
+?? runs/run_20261021_225725_02ed/
+?? runs/run_20261021_225725_3ca5/
+?? runs/run_20261021_225850_2a41/
+?? runs/run_20261021_225911_2f7e/
+?? runs/run_20261021_225912_f32e/
+?? runs/run_20261021_230038_e7cc/
+?? runs/run_20261021_230100_0359/
+?? runs/run_20261021_230101_be65/
+?? runs/run_20261021_230234_3e81/
+?? runs/run_20261021_230254_bbb2/
+?? runs/run_20261021_230256_4e7d/
+?? runs/run_20261021_230436_0d2b/
+?? runs/run_20261021_230459_e7af/
+?? runs/run_20261021_230504_d463/
+?? runs/run_20261021_230638_33ec/
+?? runs/run_20261021_230659_b454/
+?? runs/run_20261021_230702_8714/
+?? runs/run_20261021_230827_48b1/
+?? runs/run_20261021_230845_6df9/
+?? runs/run_20261021_230847_9d1b/
+?? scripts/hive.py
+?? tests/test_experiment.py
+common=run_20261021_214837_bbf0 independent=run_20261021_222255_c081
+------------------------------------------------------------------------------------------------
+========================================================================================================
+(a)共通 vs (b)独立 の E_rate 横本分散の比較 (比にbootstrap 95%CI)
+common=run_20261021_214837_bbf0 independent=run_20261021_222255_c081 seeds=0..29 (30) indep_offset=1000
+========================================================================================================
+  W      var_common  var_indep   比[95%CI]              mean_common  mean_indep  判定
+  0.05   0.000362    0.000967    0.374 [0.117,1.082]  -0.02967     -0.03300      PASS
+  0.10   0.000638    0.000908    0.703 [0.256,1.737]  -0.05633     -0.06400      PASS
+  0.15   0.000624    0.001280    0.488 [0.238,0.986]  -0.08967     -0.09600      PASS
+  0.20   0.000798    0.001605    0.497 [0.254,0.995]  -0.11433     -0.12133      PASS
+  0.25   0.000824    0.001478    0.557 [0.272,1.181]  -0.13367     -0.14333      PASS
+  0.30   0.000921    0.001626    0.567 [0.272,1.202]  -0.15400     -0.16133      PASS
+  0.35   0.000931    0.001722    0.540 [0.248,1.228]  -0.17267     -0.17533      PASS
+  0.40   0.000987    0.001537    0.642 [0.310,1.410]  -0.18700     -0.19067      PASS
+  0.45   0.001152    0.001826    0.631 [0.321,1.316]  -0.20167     -0.20133      PASS
+  0.50   0.001127    0.001972    0.572 [0.278,1.247]  -0.21033     -0.21000      PASS
+  0.55   0.001089    0.001817    0.600 [0.298,1.296]  -0.21067     -0.21200      PASS
+  0.60   0.001161    0.001954    0.594 [0.293,1.300]  -0.21100     -0.21100      PASS
+  0.65   0.001184    0.001806    0.656 [0.340,1.324]  -0.20533     -0.20733      PASS
+  0.70   0.001169    0.001858    0.629 [0.326,1.194]  -0.19633     -0.19900      PASS
+  0.75   0.001232    0.002015    0.611 [0.294,1.209]  -0.18600     -0.18700      PASS
+  0.80   0.001113    0.002026    0.549 [0.284,1.027]  -0.17200     -0.17500      PASS
+  0.85   0.001090    0.001984    0.549 [0.267,1.041]  -0.16000     -0.16433      PASS
+  0.90   0.000874    0.002113    0.414 [0.215,0.780]  -0.14433     -0.15100      PASS
+  0.95   0.000872    0.001874    0.465 [0.269,0.902]  -0.12967     -0.13533      PASS
+  1.00   0.000798    0.001772    0.450 [0.242,0.866]  -0.11767     -0.12067      PASS
+基準 (全Wで var_common < var_indep): PASS

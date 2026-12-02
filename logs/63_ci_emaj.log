@@ -1,0 +1,224 @@
+commit=e44dcf32c4a9c19ae5d53caf62eae1665ea4584f DIRTY
+config=-
+uncommitted:
+M .gitignore
+ M AGENTS.md
+ D artifacts/hashes_3f86_seeds60-89.json
+ D artifacts/hashes_e4bd_seeds0-29.json
+ D artifacts/schema_summary_seeds0-29_e4bd.csv
+ D artifacts/schema_summary_seeds60-89_3f86.csv
+ M configs/MAIN_EXPERIMENT_NOTE.txt
+ M configs/default.yaml
+ M configs/default_W6.yaml
+ M configs/main_o0_080.yaml
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/export_schema_csv.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/config.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/conftest.py
+ M tests/test_analysis.py
+ M tests/test_config.py
+ M tests/test_world.py
+?? artifacts/README.md
+?? artifacts/hashes_2a85_seeds60-89.json
+?? artifacts/hashes_bbf0_seeds0-29.json
+?? artifacts/legacy/
+?? artifacts/schema_summary_seeds0-29_bbf0.csv
+?? artifacts/schema_summary_seeds60-89_2a85.csv
+?? configs/b1b_mu07.yaml
+?? configs/b1b_mu09.yaml
+?? configs/b2_no_clip.yaml
+?? configs/b2_theta05.yaml
+?? configs/c_ba.yaml
+?? configs/c_er.yaml
+?? configs/c_n200.yaml
+?? configs/c_n50.yaml
+?? configs/c_n500.yaml
+?? configs/c_persona_B.yaml
+?? configs/c_persona_C.yaml
+?? configs/crn_independent.yaml
+?? configs/main_o0_080_grid.yaml
+?? configs/sens_S_10.yaml
+?? configs/sens_S_15.yaml
+?? configs/sens_S_25.yaml
+?? configs/sens_initmean_03.yaml
+?? configs/sens_initmean_05.yaml
+?? configs/sens_initmean_07.yaml
+?? configs/sens_initmean_085.yaml
+?? configs/sens_knet_10.yaml
+?? configs/sens_knet_2.yaml
+?? configs/sens_knet_6.yaml
+?? configs/sens_kreact_00.yaml
+?? configs/sens_kreact_05.yaml
+?? configs/sens_kreact_15.yaml
+?? configs/sens_kreact_20.yaml
+?? configs/sens_p_000.yaml
+?? configs/sens_p_005.yaml
+?? configs/sens_p_010.yaml
+?? configs/sens_p_030.yaml
+?? configs/sens_p_100.yaml
+?? configs/sens_std_005.yaml
+?? configs/sens_std_015.yaml
+?? configs/sens_std_020.yaml
+?? logs/50_grid_runner.log
+?? logs/50_main_grid_seeds0-29.log
+?? logs/51_main_grid_seeds60-89.log
+?? logs/52_report_seeds0-29.log
+?? logs/53_report_seeds60-89.log
+?? logs/54_run_rest.log
+?? logs/60_decompose_seeds60-89.log
+?? logs/61_compare_crn.log
+?? logs/62_b1.log
+?? logs/63_ci_emaj.log
+?? logs/r54_crn_independent.log
+?? logs/r55_b2_no_clip.log
+?? logs/r56_b2_theta05.log
+?? logs/r57_b1b_mu07.log
+?? logs/r58_b1b_mu09.log
+?? logs/r59_c_n50.log
+?? logs/r60_c_n200.log
+?? logs/r61_c_n500.log
+?? logs/r62_c_er.log
+?? logs/r63_c_ba.log
+?? logs/r64_c_persona_B.log
+?? logs/r65_c_persona_C.log
+?? logs/r66_sens_S_10.log
+?? logs/r66_sens_S_15.log
+?? logs/r66_sens_S_25.log
+?? logs/r66_sens_initmean_03.log
+?? logs/r66_sens_initmean_05.log
+?? logs/r66_sens_initmean_07.log
+?? logs/r66_sens_initmean_085.log
+?? logs/r66_sens_knet_10.log
+?? logs/r66_sens_knet_2.log
+?? logs/r66_sens_knet_6.log
+?? logs/r66_sens_kreact_00.log
+?? logs/r66_sens_kreact_05.log
+?? logs/r66_sens_kreact_15.log
+?? logs/r66_sens_kreact_20.log
+?? logs/r66_sens_p_000.log
+?? logs/r66_sens_p_005.log
+?? logs/r66_sens_p_010.log
+?? logs/r66_sens_p_030.log
+?? logs/r66_sens_p_100.log
+?? logs/r66_sens_std_005.log
+?? logs/r66_sens_std_015.log
+?? logs/r66_sens_std_020.log
+?? runs/run_20261021_214837_2a85/
+?? runs/run_20261021_214837_bbf0/
+?? runs/run_20261021_222255_7ac7/
+?? runs/run_20261021_222255_b12c/
+?? runs/run_20261021_222255_c081/
+?? runs/run_20261021_223419_1a04/
+?? runs/run_20261021_223419_6b62/
+?? runs/run_20261021_223419_a9b7/
+?? runs/run_20261021_223419_b9d3/
+?? runs/run_20261021_224103_60bd/
+?? runs/run_20261021_224103_d2b1/
+?? runs/run_20261021_224103_e7dd/
+?? runs/run_20261021_224103_f1aa/
+?? runs/run_20261021_225544_0540/
+?? runs/run_20261021_225544_5234/
+?? runs/run_20261021_225544_7be1/
+?? runs/run_20261021_225725_02ed/
+?? runs/run_20261021_225725_3ca5/
+?? runs/run_20261021_225850_2a41/
+?? runs/run_20261021_225911_2f7e/
+?? runs/run_20261021_225912_f32e/
+?? runs/run_20261021_230038_e7cc/
+?? runs/run_20261021_230100_0359/
+?? runs/run_20261021_230101_be65/
+?? runs/run_20261021_230234_3e81/
+?? runs/run_20261021_230254_bbb2/
+?? runs/run_20261021_230256_4e7d/
+?? runs/run_20261021_230436_0d2b/
+?? runs/run_20261021_230459_e7af/
+?? runs/run_20261021_230504_d463/
+?? runs/run_20261021_230638_33ec/
+?? runs/run_20261021_230659_b454/
+?? runs/run_20261021_230702_8714/
+?? runs/run_20261021_230827_48b1/
+?? runs/run_20261021_230845_6df9/
+?? runs/run_20261021_230847_9d1b/
+?? scripts/hive.py
+?? tests/test_experiment.py
+run=run_20261021_214837_2a85 seeds=60..89 (30) W点=20 B=10000
+------------------------------------------------------------------------------------------------
+O0 clip: n_clipped_O0=59/3000 = 0.0197
+====================================================================================================
+T1. E_rate mean [95% CI] と E_maj 分布 (ablation=none, hive)
+seeds=30 B=10000 boot_seed=12345 theta=0.5
+====================================================================================================
+  W      E_rate_mean  lo        hi        dO_mean    E_maj: n  mean   p(-1)  p(0)  p(+1)
+  0.05   -0.02667  -0.03300  -0.02067  -0.02828    30  -0.233  0.233  0.767  0.000
+  0.10   -0.05400  -0.06133  -0.04667  -0.05342    30  -0.333  0.333  0.667  0.000
+  0.15   -0.08133  -0.09200  -0.07067  -0.07563    30  -0.333  0.333  0.667  0.000
+  0.20   -0.10400  -0.11600  -0.09267  -0.09502    30  -0.333  0.333  0.667  0.000
+  0.25   -0.12567  -0.13767  -0.11433  -0.11195    30  -0.333  0.333  0.667  0.000
+  0.30   -0.14900  -0.16100  -0.13700  -0.12660    30  -0.333  0.333  0.667  0.000
+  0.35   -0.16467  -0.17733  -0.15233  -0.13908    30  -0.333  0.333  0.667  0.000
+  0.40   -0.17600  -0.18833  -0.16367  -0.14923    30  -0.333  0.333  0.667  0.000
+  0.45   -0.18967  -0.20300  -0.17633  -0.15705    30  -0.333  0.333  0.667  0.000
+  0.50   -0.19900  -0.21233  -0.18533  -0.16244    30  -0.333  0.333  0.667  0.000
+  0.55   -0.20533  -0.21900  -0.19167  -0.16540    30  -0.333  0.333  0.667  0.000
+  0.60   -0.20600  -0.21967  -0.19233  -0.16562    30  -0.333  0.333  0.667  0.000
+  0.65   -0.20267  -0.21667  -0.18900  -0.16336    30  -0.333  0.333  0.667  0.000
+  0.70   -0.19267  -0.20633  -0.17933  -0.15879    30  -0.333  0.333  0.667  0.000
+  0.75   -0.18267  -0.19633  -0.16867  -0.15238    30  -0.333  0.333  0.667  0.000
+  0.80   -0.17067  -0.18333  -0.15767  -0.14439    30  -0.333  0.333  0.667  0.000
+  0.85   -0.15933  -0.17167  -0.14667  -0.13516    30  -0.333  0.333  0.667  0.000
+  0.90   -0.14467  -0.15600  -0.13300  -0.12508    30  -0.333  0.333  0.667  0.000
+  0.95   -0.13167  -0.14267  -0.12067  -0.11438    30  -0.333  0.333  0.667  0.000
+  1.00   -0.11367  -0.12433  -0.10267  -0.10336    30  -0.333  0.333  0.667  0.000
+
+====================================================================================================
+T2. 非単調性の対ペア bootstrap 検定: W=0.60 vs W=1.00 (同一シードで対)
+====================================================================================================
+  mean(E_peak)=-0.20600 mean(E_tail)=-0.11367
+  d_s = E_peak,s - E_tail,s の平均 -0.09233 95%CI [-0.10333, -0.08200] significant(0を含まない)=True
+  参考: 2条件のシード間相関 r=0.658 (共通乱数で正の相関→対検定が高検出力)
+
+====================================================================================================
+T3. 型別 ΔO_mean (T* での mean(O_treat-O_ctrl), シード平均)
+====================================================================================================
+  W          cautious    conformist   independent      reactant
+  0.05       -0.04192      -0.03841      -0.01302      -0.02186
+  0.10       -0.07816      -0.07187      -0.02600      -0.04226
+  0.15       -0.10917      -0.10075      -0.03887      -0.06058
+  0.20       -0.13551      -0.12533      -0.05131      -0.07619
+  0.25       -0.15772      -0.14653      -0.06329      -0.08977
+  0.30       -0.17612      -0.16480      -0.07429      -0.10163
+  0.35       -0.19113      -0.18059      -0.08407      -0.11228
+  0.40       -0.20302      -0.19354      -0.09182      -0.12134
+  0.45       -0.21215      -0.20424      -0.09753      -0.12881
+  0.50       -0.21802      -0.21259      -0.10103      -0.13435
+  0.55       -0.22033      -0.21853      -0.10250      -0.13764
+  0.60       -0.21942      -0.22199      -0.10150      -0.13836
+  0.65       -0.21586      -0.22313      -0.09787      -0.13685
+  0.70       -0.20913      -0.22132      -0.09200      -0.13296
+  0.75       -0.20053      -0.21705      -0.08445      -0.12711
+  0.80       -0.19036      -0.21008      -0.07612      -0.11966
+  0.85       -0.17839      -0.20064      -0.06774      -0.11099
+  0.90       -0.16502      -0.18940      -0.05956      -0.10156
+  0.95       -0.15066      -0.17644      -0.05169      -0.09154
+  1.00       -0.13567      -0.16235      -0.04421      -0.08143
+
+====================================================================================================
+T4. 評価時点 T* の分布
+====================================================================================================
+  W=0.50 min=13 max=18 T=13:7 T=14:12 T=15:9 T=16:1 T=18:1
+  W=1.00 min=13 max=18 T=13:7 T=14:12 T=15:9 T=16:1 T=18:1
