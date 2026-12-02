@@ -1,0 +1,170 @@
+commit=e44dcf32c4a9c19ae5d53caf62eae1665ea4584f DIRTY
+config=-
+uncommitted:
+M .gitignore
+ M AGENTS.md
+ D artifacts/hashes_3f86_seeds60-89.json
+ D artifacts/hashes_e4bd_seeds0-29.json
+ D artifacts/schema_summary_seeds0-29_e4bd.csv
+ D artifacts/schema_summary_seeds60-89_3f86.csv
+ M configs/MAIN_EXPERIMENT_NOTE.txt
+ M configs/default.yaml
+ M configs/default_W6.yaml
+ M configs/main_o0_080.yaml
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/export_schema_csv.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/config.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/conftest.py
+ M tests/test_analysis.py
+ M tests/test_config.py
+ M tests/test_world.py
+?? artifacts/README.md
+?? artifacts/hashes_2a85_seeds60-89.json
+?? artifacts/hashes_bbf0_seeds0-29.json
+?? artifacts/legacy/
+?? artifacts/schema_summary_seeds0-29_bbf0.csv
+?? artifacts/schema_summary_seeds60-89_2a85.csv
+?? configs/b1b_mu07.yaml
+?? configs/b1b_mu09.yaml
+?? configs/b2_no_clip.yaml
+?? configs/b2_theta05.yaml
+?? configs/c_ba.yaml
+?? configs/c_er.yaml
+?? configs/c_n200.yaml
+?? configs/c_n50.yaml
+?? configs/c_n500.yaml
+?? configs/c_persona_B.yaml
+?? configs/c_persona_C.yaml
+?? configs/crn_independent.yaml
+?? configs/main_o0_080_grid.yaml
+?? configs/sens_S_10.yaml
+?? configs/sens_S_15.yaml
+?? configs/sens_S_25.yaml
+?? configs/sens_initmean_03.yaml
+?? configs/sens_initmean_05.yaml
+?? configs/sens_initmean_07.yaml
+?? configs/sens_initmean_085.yaml
+?? configs/sens_knet_10.yaml
+?? configs/sens_knet_2.yaml
+?? configs/sens_knet_6.yaml
+?? configs/sens_kreact_00.yaml
+?? configs/sens_kreact_05.yaml
+?? configs/sens_kreact_15.yaml
+?? configs/sens_kreact_20.yaml
+?? configs/sens_p_000.yaml
+?? configs/sens_p_005.yaml
+?? configs/sens_p_010.yaml
+?? configs/sens_p_030.yaml
+?? configs/sens_p_100.yaml
+?? configs/sens_std_005.yaml
+?? configs/sens_std_015.yaml
+?? configs/sens_std_020.yaml
+?? logs/50_grid_runner.log
+?? logs/50_main_grid_seeds0-29.log
+?? logs/51_main_grid_seeds60-89.log
+?? logs/52_report_seeds0-29.log
+?? logs/53_report_seeds60-89.log
+?? logs/54_run_rest.log
+?? logs/60_decompose_seeds60-89.log
+?? logs/61_compare_crn.log
+?? logs/62_b1.log
+?? logs/r54_crn_independent.log
+?? logs/r55_b2_no_clip.log
+?? logs/r56_b2_theta05.log
+?? logs/r57_b1b_mu07.log
+?? logs/r58_b1b_mu09.log
+?? logs/r59_c_n50.log
+?? logs/r60_c_n200.log
+?? logs/r61_c_n500.log
+?? logs/r62_c_er.log
+?? logs/r63_c_ba.log
+?? logs/r64_c_persona_B.log
+?? logs/r65_c_persona_C.log
+?? logs/r66_sens_S_10.log
+?? logs/r66_sens_S_15.log
+?? logs/r66_sens_S_25.log
+?? logs/r66_sens_initmean_03.log
+?? logs/r66_sens_initmean_05.log
+?? logs/r66_sens_initmean_07.log
+?? logs/r66_sens_initmean_085.log
+?? logs/r66_sens_knet_10.log
+?? logs/r66_sens_knet_2.log
+?? logs/r66_sens_knet_6.log
+?? logs/r66_sens_kreact_00.log
+?? logs/r66_sens_kreact_05.log
+?? logs/r66_sens_kreact_15.log
+?? logs/r66_sens_kreact_20.log
+?? logs/r66_sens_p_000.log
+?? logs/r66_sens_p_005.log
+?? logs/r66_sens_p_010.log
+?? logs/r66_sens_p_030.log
+?? logs/r66_sens_p_100.log
+?? logs/r66_sens_std_005.log
+?? logs/r66_sens_std_015.log
+?? logs/r66_sens_std_020.log
+?? runs/run_20261021_214837_2a85/
+?? runs/run_20261021_214837_bbf0/
+?? runs/run_20261021_222255_7ac7/
+?? runs/run_20261021_222255_b12c/
+?? runs/run_20261021_222255_c081/
+?? runs/run_20261021_223419_1a04/
+?? runs/run_20261021_223419_6b62/
+?? runs/run_20261021_223419_a9b7/
+?? runs/run_20261021_223419_b9d3/
+?? runs/run_20261021_224103_60bd/
+?? runs/run_20261021_224103_d2b1/
+?? runs/run_20261021_224103_e7dd/
+?? runs/run_20261021_224103_f1aa/
+?? runs/run_20261021_225544_0540/
+?? runs/run_20261021_225544_5234/
+?? runs/run_20261021_225544_7be1/
+?? runs/run_20261021_225725_02ed/
+?? runs/run_20261021_225725_3ca5/
+?? runs/run_20261021_225850_2a41/
+?? runs/run_20261021_225911_2f7e/
+?? runs/run_20261021_225912_f32e/
+?? runs/run_20261021_230038_e7cc/
+?? runs/run_20261021_230100_0359/
+?? runs/run_20261021_230101_be65/
+?? runs/run_20261021_230234_3e81/
+?? runs/run_20261021_230254_bbb2/
+?? runs/run_20261021_230256_4e7d/
+?? runs/run_20261021_230436_0d2b/
+?? runs/run_20261021_230459_e7af/
+?? runs/run_20261021_230504_d463/
+?? runs/run_20261021_230638_33ec/
+?? runs/run_20261021_230659_b454/
+?? runs/run_20261021_230702_8714/
+?? runs/run_20261021_230827_48b1/
+?? runs/run_20261021_230845_6df9/
+?? runs/run_20261021_230847_9d1b/
+?? scripts/hive.py
+?? tests/test_experiment.py
+B1 run=run_20261021_214837_2a85 W*=0.6 B=10000
+------------------------------------------------------------------------------------------------
+================================================================================================
+B1. 観測変化への介入寄与 (hive)  run=run_20261021_214837_2a85, W*=0.6, seeds=60..89 (30)
+================================================================================================
+  賛成率: 初期=0.9983  ctrl=0.4887  treat=0.2827
+  E_rate(平均)=-0.20600
+  dO_mean(treat-ctrl@T*)(平均)=-0.16562
+  観測変化(treat最終-初期)=-0.7157  [95%CI -0.7293,-0.7010]
+  寄与割合 E_rate/観測変化 = 0.2863 (シード毎平均。95%CI 0.2705,0.3021)
+  平均ベースの寄与 = 0.2878
+
+  残り 0.7122 は参加者内部と社会的影響による変化。

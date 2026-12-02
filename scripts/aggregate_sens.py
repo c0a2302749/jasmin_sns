@@ -1,4 +1,7 @@
-"""scripts/aggregate_sens.py — sens_raw.jsonl を集計し、表5.15用の行を出す。
+"""scripts/aggregate_sens.py — sens_raw.jsonl を集計し、表5.15用の行を出す (legacy)。
+
+旧 logs/raw_sens/*.jsonl (再計算時代の生値) を集計する retropective ツール。
+新規の感度 run は sensitivity.py --run label=key=value runs/<id> で集計する。
 
 実行: uv run python scripts/aggregate_sens.py --raw-dir logs/raw_sens --config configs/default.yaml
   期待シード数 (既定30) に満たない条件は *INCOMPLETE* と表示する。

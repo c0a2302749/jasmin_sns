@@ -1,4 +1,5 @@
-# E2: 介入なしの変化Dの内訳 (b_scale=1.0, O0平均=0.8). W=0のみ、none(ベースライン)とABL-ALPHA(alpha=0)を比較する。
+# E2: 介入なしの変化Dの内訳 (b_scale=1.0, O0平均=0.8). W=0のみ。b_scale x alpha x w_sns の3要因(2x2x2=8セル)。
+# 既存2x2(b x alpha)に ABL-SNS(w_sns=0) と ABL-SNS+ALPHA(孤立: alpha=0かつw_sns=0) を追加。
 # docs/plan_e1_e3_20261022.md 参照。値は configs が正典（NFR-5）。
 model:
   S: 2.0
@@ -29,7 +30,7 @@ experiment:
   master_seed_start: 0
   n_seeds: 30
   W_values: [0.0]
-  ablation_conditions: [none, ABL-ALPHA]
+  ablation_conditions: [none, ABL-ALPHA, ABL-SNS, ABL-SNS+ALPHA]
 
 stopping:
   update_mode: gauss_seidel

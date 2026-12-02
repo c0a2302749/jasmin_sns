@@ -2,11 +2,15 @@
 
 docs/plan_e1_e3_20261022.md §2。W=0（介入なし）の実行だけを使い、
 基準リスク b_i (personas.b_scale) と同調 alpha の 2x2 で D を分解する。
+run に 4 条件が揃っている場合は、b_i x alpha x w_sns の 2x2x2 (8セル) に拡張する。
+（5.5.3項: b_i の主効果を「b_i から直接生じる分」と「S_R 経由で伝わる分」に分ける）
 
-    ベースライン (b on, alpha on)
-    b=0        (b off, alpha on)
-    alpha=0    (b on, alpha off)   = ABL-ALPHA
-    b=0,alpha=0(b off, alpha off)  = 内部由来（tanh飽和とO0への固執）の残余
+    ベースライン (b on, alpha on, w_sns on)
+    b=0        (b off, alpha on, w_sns on)
+    alpha=0    (b on, alpha off, w_sns on)   = ABL-ALPHA
+    b=0,alpha=0(b off, alpha off, w_sns on)  = 内部由来（tanh飽和とO0への固執）の残余
+    w_sns=0    (b on, alpha on, w_sns off)   = ABL-SNS      （S_R 経由を除去）
+    孤立       (b on, alpha off, w_sns off)  = ABL-SNS+ALPHA（参加者独立）
 
   基準リスク項の寄与 = D(ベースライン) - D(b=0)
   意見の同調の寄与   = D(ベースライン) - D(alpha=0)
@@ -112,24 +116,33 @@ def main() -> None:
         o0 = float(cfg["init_opinion"]["mean"])
         label = label_opt or f"sb{sb:g}_o0{o0:g}"
 
-        base = no_intervention_change(path, "none", B, bs)
-        alpha0 = no_intervention_change(path, "ABL-ALPHA", B, bs)
-        cells[(sb, o0)] = {"base": base, "alpha0": alpha0}
-        print(f"\n[{label}] run={run_label(path)} sb={sb:g} O0={o0:g} n={base['n']}")
+        have = set(load_summary(path)["ablation_condition"].to_list())
+        wanted = (("base", "none", "ベースライン (b on, a on, s on)"),
+                  ("alpha0", "ABL-ALPHA", "alpha=0 (b on, a off)"),
+                  ("sns0", "ABL-SNS", "w_sns=0 (S_R経路 off)"),
+                  ("iso", "ABL-SNS+ALPHA", "孤立 (a off, s off)"))
+        cell = {k: no_intervention_change(path, c, B, bs)
+                for k, c, _ in wanted if c in have}
+        cells[(sb, o0)] = cell
+        base = cell["base"]
+        print(f"\n[{label}] run={run_label(path)} sb={sb:g} O0={o0:g} n={base['n']} "
+              f"条件={[c for _, c, _ in wanted if c in have]}")
         print(f"  条件                D_rate [95%CI]              D_cont [95%CI]")
-        for cname, c in (("ベースライン (b on, a on)", base),
-                         ("alpha=0 (b on, a off)", alpha0)):
+        for k, _, cname in wanted:
+            if k not in cell:
+                continue
+            c = cell[k]
             dr, dc = c["D_rate"], c["D_cont"]
-            print(f"  {cname:22s} {dr[0]:+.5f} [{dr[1]:+.5f},{dr[2]:+.5f}]   "
+            print(f"  {cname:24s} {dr[0]:+.5f} [{dr[1]:+.5f},{dr[2]:+.5f}]   "
                   f"{dc[0]:+.5f} [{dc[1]:+.5f},{dc[2]:+.5f}]")
-        rows_out.append({"label": label, "run": run_label(path), "b_scale": sb,
-                         "O0_mean": o0, "cond": "none",
-                         "D_rate": base["D_rate"][0], "D_cont": base["D_cont"][0],
-                         "rate_init": base["rate_init"]})
-        rows_out.append({"label": label, "run": run_label(path), "b_scale": sb,
-                         "O0_mean": o0, "cond": "ABL-ALPHA",
-                         "D_rate": alpha0["D_rate"][0], "D_cont": alpha0["D_cont"][0],
-                         "rate_init": alpha0["rate_init"]})
+        for k, cname, _ in wanted:
+            if k not in cell:
+                continue
+            c = cell[k]
+            rows_out.append({"label": label, "run": run_label(path), "b_scale": sb,
+                             "O0_mean": o0, "cond": cname,
+                             "D_rate": c["D_rate"][0], "D_cont": c["D_cont"][0],
+                             "rate_init": c["rate_init"]})
 
     print()
     for o0 in sorted({k[1] for k in cells}):
@@ -187,6 +200,76 @@ def main() -> None:
                          "D_rate": b_base["D_rate"][0] - resid_r,
                          "D_cont": b_base["D_cont"][0] - resid_c,
                          "rate_init": b_base["rate_init"]})
+
+        # 3要因 (b_scale x alpha x w_sns) の 2x2x2 飽和分解 (5.5.3項)
+        need = ("base", "alpha0", "sns0", "iso")
+        if not (all(k in cells.get((1.0, o0), {}) for k in need)
+                and all(k in cells.get((0.0, o0), {}) for k in need)):
+            print("  [3要因分解] 条件不足 (ABL-SNS / ABL-SNS+ALPHA が無い run) のため省略")
+            continue
+
+        def cell_val(b_on: bool, a_on: bool, s_on: bool, i: int) -> float:
+            # a_on: alpha が有効 (ABL-ALPHA 以外), s_on: w_sns が有効 (ABL-SNS 以外)
+            key = ("base" if (a_on and s_on) else "sns0" if a_on else
+                   "alpha0" if s_on else "iso")
+            c = cells[(1.0 if b_on else 0.0, o0)][key]
+            return (c["D_cont"][0], c["D_rate"][0])[i]
+
+        def coeffs(i: int) -> dict[str, float]:
+            g = lambda b, a, s: cell_val(b, a, s, i)  # noqa: E731
+            c0 = g(False, False, False)
+            return {
+                "mu(b0a0s0)": c0,
+                "b主効果": g(True, False, False) - c0,
+                "alpha主効果": g(False, True, False) - c0,
+                "w_sns主効果": g(False, False, True) - c0,
+                "b:alpha": (g(True, True, False) - g(True, False, False)
+                            - g(False, True, False) + c0),
+                "b:w_sns": (g(True, False, True) - g(True, False, False)
+                             - g(False, False, True) + c0),
+                "alpha:w_sns": (g(False, True, True) - g(False, True, False)
+                                - g(False, False, True) + c0),
+                "b:alpha:w_sns": (g(True, True, True) - g(True, True, False)
+                                  - g(True, False, True) - g(False, True, True)
+                                  + g(True, False, False) + g(False, True, False)
+                                  + g(False, False, True) - c0),
+            }
+
+        def b_effects(c: dict[str, float]) -> dict[str, float]:
+            # D(b=1,a,s)-D(b=0,a,s) = b + ba*a + bs*s + bas*a*s
+            return {
+                "b効果(孤立条件)": c["b主効果"],
+                "b効果(基準 a=1,s=1)": (c["b主効果"] + c["b:alpha"]
+                                        + c["b:w_sns"] + c["b:alpha:w_sns"]),
+                "  うち S_R 経由 (s で変わる分, a で平均)": (
+                    c["b:w_sns"] + c["b:alpha:w_sns"] / 2),
+                "  うち alpha 経由 (a で変わる分, s で平均)": (
+                    c["b:alpha"] + c["b:alpha:w_sns"] / 2),
+            }
+
+        cf, cr = coeffs(0), coeffs(1)
+        print(f"\n--- O0={o0:g} の 3要因 (b_scale x alpha x w_sns) 分解 "
+              f"(2x2x2=8セル) ---")
+        print("  コーディング: b=1 は b_scale=1、a=1 は alpha 有効、s=1 は w_sns 有効。"
+              "主効果は他の2要因を0に固定したときの差、『うち』は他の要因で平均。")
+        print("  セル (b_scale, 条件): " + ", ".join(
+            f"({b:g},{k})={cells[(b, o0)][k]['D_cont'][0]:+.5f}/{cells[(b, o0)][k]['D_rate'][0]:+.5f}"
+            for b in (1.0, 0.0) for k in need))
+        for tag, c in (("D_cont", cf), ("D_rate", cr)):
+            print(f"  [{tag}] 飽和分解: " + "  ".join(
+                f"{k}={v:+.5f}" for k, v in c.items()))
+            be = b_effects(c)
+            print(f"  [{tag}] " + "  ".join(f"{k}={v:+.5f}" for k, v in be.items()))
+        for name in cf:
+            rows_out.append({"label": f"factor3_o0{o0:g}_{name}", "run": "-",
+                             "b_scale": "-", "O0_mean": o0, "cond": "3要因因子分解",
+                             "D_rate": cr[name], "D_cont": cf[name],
+                             "rate_init": float("nan")})
+        for name, v in b_effects(cr).items():
+            rows_out.append({"label": f"factor3_o0{o0:g}_b分解_{name.strip()}",
+                             "run": "-", "b_scale": "-", "O0_mean": o0,
+                             "cond": "b効果の内訳", "D_rate": v,
+                             "D_cont": b_effects(cf)[name], "rate_init": float("nan")})
 
     if args.csv:
         out = Path(args.csv)

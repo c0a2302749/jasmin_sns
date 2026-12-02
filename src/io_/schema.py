@@ -95,6 +95,13 @@ SUMMARY_SCHEMA: Final[dict[str, PolarsDataType]] = {
     "n_clipped_R_treat": pl.UInt32,
     "n_clipped_R_ctrl": pl.UInt32,
     "n_reactance_active": pl.UInt16,
+    # 22列目以降: 絶対水準と寄与分解用 (A5). E_rate = rate_treat - rate_ctrl.
+    # rate_init = mean(O_0 >= theta), mean_w_eff_treat = mean(W_eff) (treat アーム).
+    # CRN 独立ペア結合 (rate_treat(s+offset) - rate_ctrl(s)) も these 列で行う.
+    "rate_init": pl.Float64,
+    "rate_ctrl": pl.Float64,
+    "rate_treat": pl.Float64,
+    "mean_w_eff_treat": pl.Float64,
 }
 
 CHECKS_SCHEMA: Final[dict[str, PolarsDataType]] = {

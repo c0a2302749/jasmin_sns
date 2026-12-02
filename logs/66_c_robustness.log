@@ -1,0 +1,190 @@
+commit=e44dcf32c4a9c19ae5d53caf62eae1665ea4584f DIRTY
+config=-
+uncommitted:
+M .gitignore
+ M AGENTS.md
+ D artifacts/hashes_3f86_seeds60-89.json
+ D artifacts/hashes_e4bd_seeds0-29.json
+ D artifacts/schema_summary_seeds0-29_e4bd.csv
+ D artifacts/schema_summary_seeds60-89_3f86.csv
+ M configs/MAIN_EXPERIMENT_NOTE.txt
+ M configs/default.yaml
+ M configs/default_W6.yaml
+ M configs/main_o0_080.yaml
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/export_schema_csv.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/config.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/conftest.py
+ M tests/test_analysis.py
+ M tests/test_config.py
+ M tests/test_world.py
+?? artifacts/README.md
+?? artifacts/hashes_2a85_seeds60-89.json
+?? artifacts/hashes_bbf0_seeds0-29.json
+?? artifacts/legacy/
+?? artifacts/schema_summary_seeds0-29_bbf0.csv
+?? artifacts/schema_summary_seeds60-89_2a85.csv
+?? configs/b1b_mu07.yaml
+?? configs/b1b_mu09.yaml
+?? configs/b2_no_clip.yaml
+?? configs/b2_theta05.yaml
+?? configs/c_ba.yaml
+?? configs/c_er.yaml
+?? configs/c_n200.yaml
+?? configs/c_n50.yaml
+?? configs/c_n500.yaml
+?? configs/c_persona_B.yaml
+?? configs/c_persona_C.yaml
+?? configs/crn_independent.yaml
+?? configs/main_o0_080_grid.yaml
+?? configs/sens_S_10.yaml
+?? configs/sens_S_15.yaml
+?? configs/sens_S_25.yaml
+?? configs/sens_initmean_03.yaml
+?? configs/sens_initmean_05.yaml
+?? configs/sens_initmean_07.yaml
+?? configs/sens_initmean_085.yaml
+?? configs/sens_knet_10.yaml
+?? configs/sens_knet_2.yaml
+?? configs/sens_knet_6.yaml
+?? configs/sens_kreact_00.yaml
+?? configs/sens_kreact_05.yaml
+?? configs/sens_kreact_15.yaml
+?? configs/sens_kreact_20.yaml
+?? configs/sens_p_000.yaml
+?? configs/sens_p_005.yaml
+?? configs/sens_p_010.yaml
+?? configs/sens_p_030.yaml
+?? configs/sens_p_100.yaml
+?? configs/sens_std_005.yaml
+?? configs/sens_std_015.yaml
+?? configs/sens_std_020.yaml
+?? logs/50_grid_runner.log
+?? logs/50_main_grid_seeds0-29.log
+?? logs/51_main_grid_seeds60-89.log
+?? logs/52_report_seeds0-29.log
+?? logs/53_report_seeds60-89.log
+?? logs/54_run_rest.log
+?? logs/60_decompose_seeds60-89.log
+?? logs/61_compare_crn.log
+?? logs/62_b1.log
+?? logs/63_ci_emaj.log
+?? logs/64_emaj_rates.log
+?? logs/65_b2.log
+?? logs/66_c_robustness.log
+?? logs/r54_crn_independent.log
+?? logs/r55_b2_no_clip.log
+?? logs/r56_b2_theta05.log
+?? logs/r57_b1b_mu07.log
+?? logs/r58_b1b_mu09.log
+?? logs/r59_c_n50.log
+?? logs/r60_c_n200.log
+?? logs/r61_c_n500.log
+?? logs/r62_c_er.log
+?? logs/r63_c_ba.log
+?? logs/r64_c_persona_B.log
+?? logs/r65_c_persona_C.log
+?? logs/r66_sens_S_10.log
+?? logs/r66_sens_S_15.log
+?? logs/r66_sens_S_25.log
+?? logs/r66_sens_initmean_03.log
+?? logs/r66_sens_initmean_05.log
+?? logs/r66_sens_initmean_07.log
+?? logs/r66_sens_initmean_085.log
+?? logs/r66_sens_knet_10.log
+?? logs/r66_sens_knet_2.log
+?? logs/r66_sens_knet_6.log
+?? logs/r66_sens_kreact_00.log
+?? logs/r66_sens_kreact_05.log
+?? logs/r66_sens_kreact_15.log
+?? logs/r66_sens_kreact_20.log
+?? logs/r66_sens_p_000.log
+?? logs/r66_sens_p_005.log
+?? logs/r66_sens_p_010.log
+?? logs/r66_sens_p_030.log
+?? logs/r66_sens_p_100.log
+?? logs/r66_sens_std_005.log
+?? logs/r66_sens_std_015.log
+?? logs/r66_sens_std_020.log
+?? runs/run_20261021_214837_2a85/
+?? runs/run_20261021_214837_bbf0/
+?? runs/run_20261021_222255_7ac7/
+?? runs/run_20261021_222255_b12c/
+?? runs/run_20261021_222255_c081/
+?? runs/run_20261021_223419_1a04/
+?? runs/run_20261021_223419_6b62/
+?? runs/run_20261021_223419_a9b7/
+?? runs/run_20261021_223419_b9d3/
+?? runs/run_20261021_224103_60bd/
+?? runs/run_20261021_224103_d2b1/
+?? runs/run_20261021_224103_e7dd/
+?? runs/run_20261021_224103_f1aa/
+?? runs/run_20261021_225544_0540/
+?? runs/run_20261021_225544_5234/
+?? runs/run_20261021_225544_7be1/
+?? runs/run_20261021_225725_02ed/
+?? runs/run_20261021_225725_3ca5/
+?? runs/run_20261021_225850_2a41/
+?? runs/run_20261021_225911_2f7e/
+?? runs/run_20261021_225912_f32e/
+?? runs/run_20261021_230038_e7cc/
+?? runs/run_20261021_230100_0359/
+?? runs/run_20261021_230101_be65/
+?? runs/run_20261021_230234_3e81/
+?? runs/run_20261021_230254_bbb2/
+?? runs/run_20261021_230256_4e7d/
+?? runs/run_20261021_230436_0d2b/
+?? runs/run_20261021_230459_e7af/
+?? runs/run_20261021_230504_d463/
+?? runs/run_20261021_230638_33ec/
+?? runs/run_20261021_230659_b454/
+?? runs/run_20261021_230702_8714/
+?? runs/run_20261021_230827_48b1/
+?? runs/run_20261021_230845_6df9/
+?? runs/run_20261021_230847_9d1b/
+?? scripts/hive.py
+?? tests/test_experiment.py
+C hive runs=N50=runs/run_20261021_223419_1a04,N200=runs/run_20261021_223419_b9d3,N500=runs/run_20261021_224103_60bd,WS=runs/run_20261021_214837_2a85,ER=runs/run_20261021_224103_f1aa,BA=runs/run_20261021_224103_d2b1,persona_B=runs/run_20261021_224103_e7dd,persona_C=runs/run_20261021_225544_0540
+------------------------------------------------------------------------------------------------
+====================================================================================================
+C ロバストネス (hive)
+====================================================================================================
+  N50            seeds=15 peakW=0.60 |E|=0.19600  d(E_peak-E_tail)=-0.08933[-0.10400,-0.07467]  単調=False  非単調=残る
+       W=0.10:-0.0560 W=0.20:-0.1147 W=0.30:-0.1373 W=0.40:-0.1667 W=0.50:-0.1867 W=0.60:-0.1960 W=0.70:-0.1813 W=0.80:-0.1587 W=0.90:-0.1333 W=1.00:-0.1067
+       平均W_eff: W=0.10:0.096 W=0.20:0.182 W=0.30:0.254 W=0.40:0.313 W=0.50:0.354 W=0.60:0.367 W=0.70:0.350 W=0.80:0.309 W=0.90:0.251 W=1.00:0.193
+  N200           seeds=15 peakW=0.60 |E|=0.21633  d(E_peak-E_tail)=-0.09833[-0.10767,-0.08833]  単調=False  非単調=残る
+       W=0.10:-0.0613 W=0.20:-0.1163 W=0.30:-0.1633 W=0.40:-0.1940 W=0.50:-0.2113 W=0.60:-0.2163 W=0.70:-0.2037 W=0.80:-0.1777 W=0.90:-0.1447 W=1.00:-0.1180
+       平均W_eff: W=0.10:0.097 W=0.20:0.180 W=0.30:0.250 W=0.40:0.305 W=0.50:0.343 W=0.60:0.358 W=0.70:0.345 W=0.80:0.308 W=0.90:0.254 W=1.00:0.197
+  N500           seeds=15 peakW=0.60 |E|=0.20800  d(E_peak-E_tail)=-0.09240[-0.09853,-0.08627]  単調=False  非単調=残る
+       W=0.10:-0.0543 W=0.20:-0.1049 W=0.30:-0.1520 W=0.40:-0.1860 W=0.50:-0.2057 W=0.60:-0.2080 W=0.70:-0.1947 W=0.80:-0.1715 W=0.90:-0.1445 W=1.00:-0.1156
+       平均W_eff: W=0.10:0.096 W=0.20:0.180 W=0.30:0.251 W=0.40:0.308 W=0.50:0.346 W=0.60:0.362 W=0.70:0.351 W=0.80:0.312 W=0.90:0.258 W=1.00:0.200
+  WS             seeds=30 peakW=0.60 |E|=0.20600  d(E_peak-E_tail)=-0.09233[-0.10333,-0.08200]  単調=False  非単調=残る
+       W=0.05:-0.0267 W=0.10:-0.0540 W=0.15:-0.0813 W=0.20:-0.1040 W=0.25:-0.1257 W=0.30:-0.1490 W=0.35:-0.1647 W=0.40:-0.1760 W=0.45:-0.1897 W=0.50:-0.1990 W=0.55:-0.2053 W=0.60:-0.2060 W=0.65:-0.2027 W=0.70:-0.1927 W=0.75:-0.1827 W=0.80:-0.1707 W=0.85:-0.1593 W=0.90:-0.1447 W=0.95:-0.1317 W=1.00:-0.1137
+       平均W_eff: W=0.05:0.050 W=0.10:0.097 W=0.15:0.140 W=0.20:0.180 W=0.25:0.216 W=0.30:0.248 W=0.35:0.278 W=0.40:0.305 W=0.45:0.326 W=0.50:0.343 W=0.55:0.354 W=0.60:0.358 W=0.65:0.355 W=0.70:0.345 W=0.75:0.328 W=0.80:0.307 W=0.85:0.280 W=0.90:0.252 W=0.95:0.223 W=1.00:0.195
+  ER             seeds=15 peakW=0.60 |E|=0.24867  d(E_peak-E_tail)=-0.12133[-0.13733,-0.10533]  単調=False  非単調=残る
+       W=0.10:-0.0487 W=0.20:-0.1167 W=0.30:-0.1753 W=0.40:-0.2200 W=0.50:-0.2453 W=0.60:-0.2487 W=0.70:-0.2327 W=0.80:-0.2087 W=0.90:-0.1667 W=1.00:-0.1273
+       平均W_eff: W=0.10:0.097 W=0.20:0.181 W=0.30:0.249 W=0.40:0.306 W=0.50:0.345 W=0.60:0.361 W=0.70:0.348 W=0.80:0.311 W=0.90:0.257 W=1.00:0.201
+  BA             seeds=15 peakW=0.50 |E|=0.23200  d(E_peak-E_tail)=-0.09800[-0.11467,-0.08200]  単調=False  非単調=残る
+       W=0.10:-0.0693 W=0.20:-0.1273 W=0.30:-0.1700 W=0.40:-0.2040 W=0.50:-0.2320 W=0.60:-0.2307 W=0.70:-0.2147 W=0.80:-0.1920 W=0.90:-0.1627 W=1.00:-0.1340
+       平均W_eff: W=0.10:0.097 W=0.20:0.181 W=0.30:0.249 W=0.40:0.306 W=0.50:0.345 W=0.60:0.361 W=0.70:0.348 W=0.80:0.311 W=0.90:0.257 W=1.00:0.201
+  persona_B      seeds=15 peakW=0.60 |E|=0.25400  d(E_peak-E_tail)=-0.06800[-0.07933,-0.05600]  単調=False  非単調=残る
+       W=0.10:-0.1107 W=0.20:-0.1687 W=0.30:-0.2113 W=0.40:-0.2400 W=0.50:-0.2527 W=0.60:-0.2540 W=0.70:-0.2507 W=0.80:-0.2353 W=0.90:-0.2060 W=1.00:-0.1860
+       平均W_eff: W=0.10:0.099 W=0.20:0.193 W=0.30:0.281 W=0.40:0.357 W=0.50:0.412 W=0.60:0.437 W=0.70:0.428 W=0.80:0.386 W=0.90:0.322 W=1.00:0.252
+  persona_C      seeds=15 peakW=0.60 |E|=0.23000  d(E_peak-E_tail)=-0.10467[-0.11867,-0.08800]  単調=False  非単調=残る
+       W=0.10:-0.0647 W=0.20:-0.1207 W=0.30:-0.1660 W=0.40:-0.2053 W=0.50:-0.2260 W=0.60:-0.2300 W=0.70:-0.2207 W=0.80:-0.1860 W=0.90:-0.1613 W=1.00:-0.1253
+       平均W_eff: W=0.10:0.094 W=0.20:0.168 W=0.30:0.221 W=0.40:0.260 W=0.50:0.285 W=0.60:0.294 W=0.70:0.281 W=0.80:0.248 W=0.90:0.203 W=1.00:0.157

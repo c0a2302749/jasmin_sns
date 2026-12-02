@@ -39,7 +39,8 @@ def alt_neighbors(config, seed: int) -> tuple[np.ndarray, ...]:
     net_cfg = config.network
     rng = np.random.default_rng(seed)  # rng.py 経由でない明示シード (検査専用)
     return build_neighbors(
-        net_cfg.n, net_cfg.k, net_cfg.p, rng, max_tries=net_cfg.max_tries
+        net_cfg.n, net_cfg.k, net_cfg.p, rng,
+        max_tries=net_cfg.max_tries, kind=net_cfg.kind,
     )
 
 

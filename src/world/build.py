@@ -14,7 +14,7 @@ World（値を持ち回るクラス）もここに置く。
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import numpy as np
 
 import rng as rng_module
@@ -128,6 +128,7 @@ def build_world(config: Config, seed: int) -> World:
         p=config.network.p,
         rng=streams["network"],
         max_tries=config.network.max_tries,
+        kind=config.network.kind,
     )
 
     # 2. 初期意見構築 (F-04)
@@ -139,6 +140,14 @@ def build_world(config: Config, seed: int) -> World:
         n=config.network.n,
         rng=streams["persona"],
     )
+
+    # 3b. theta_react の上書き (B2 theta05 診断専用)。
+    # RNG は消費しないので network → init → persona → order の
+    # ストリーム分離 (NFR-2) は変わらない。適用後の params は static にも
+    # write_static でそのまま記録される。
+    override = config.personas.theta_react_override
+    if override is not None:
+        params = [replace(p, theta_react=float(override)) for p in params]
 
     # 4. 全ターンの更新順序生成 (F-06)
     update_order = update_orders(
