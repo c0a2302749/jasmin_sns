@@ -1,0 +1,98 @@
+@startuml figA_1_datamodel
+' データモデル図（優先度低） — 付録 A.3.5（入出力と分析）用
+' 照合: io_/schema.py の STATIC_SCHEMA / TRAJECTORY_SCHEMA / SUMMARY_SCHEMA / CHECKS_SCHEMA
+'       io_/writer.py のディレクトリ構造、manifest.json の内容
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.3
+skinparam linetype ortho
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  HeaderBackgroundColor #E3EDF8
+}
+hide circle
+hide empty methods
+
+entity "manifest.json\n（run 単位・1個）" as manifest {
+  * run_id
+  --
+  status : running / completed / completed_with_errors
+  config : 解決済みの全設定（clip_R, kind, theta_react_override を含む）
+  warnings : 設定検査の警告
+  failed_pairs : 失敗した seed・ペアの traceback
+}
+
+entity "static/\nseed_<N>.parquet\n（固定属性）" as st {
+  * seed : UInt32
+  * participant_id : UInt16
+  --
+  persona : Categorical
+  O_0, b, alpha, beta, gamma : Float64
+  theta_react, w_sys, w_sns : Float64
+  degree : UInt8
+  neighbors : List[UInt16]
+}
+
+entity "trajectory/\nW_<W>/seed_<N>/\nablation_<C>/arm_<A>/\npart.parquet" as tr {
+  * seed : UInt32
+  * W : Float64
+  * ablation_condition : Categorical
+  * arm : Categorical（ctrl / treat）
+  * turn : UInt16
+  * participant_id : UInt16
+  --
+  O, R : Float64
+  W_eff : Float64
+  S_O, S_R : Float64
+}
+
+entity "summary/part.parquet\n（ペア別の指標）" as sm {
+  * seed : UInt32
+  * W : Float64
+  * ablation_condition : Categorical
+  --
+  E_rate, E_maj, flip_rate, dO_mean
+  pol_within/between _treat/_ctrl
+  T_star, t_conv_treat, t_conv_ctrl
+  n_clipped_O0, n_clipped_R_treat/_ctrl
+  n_reactance_active
+  rate_init, rate_ctrl, rate_treat
+  mean_w_eff_treat
+}
+
+entity "checks/part.parquet\n（不変条件の検査）" as ck {
+  * seed : UInt32
+  * W : Float64
+  * ablation_condition : Categorical
+  * check_id : Categorical
+  --
+  passed : Boolean
+  detail : String
+}
+
+manifest ||..o{ st : "1 run に n_seeds ファイル"
+st ||..o{ tr : "seed × participant_id"
+tr }o..|| sm : "arm 2本（ctrl, treat）→ 1行"
+sm ||..o{ ck : "同じ (seed, W, ablation_condition)"
+
+note right of st
+  W・arm・ablation_condition を持たない
+  ＝ すべてのアームが同じ世界を共有している
+  ことの、データ側の証拠
+end note
+
+note right of tr
+  2つのアームは W_<W>/arm_treat と W_0.00/arm_ctrl で分かれ、
+  seed・ablation_condition を共有する。
+  S_O, S_R は turn = T_max の行で NaN（更新時にしか計算されない）。
+end note
+
+note right of sm
+  T_star は両アームが収束した遅い方のターン（未収束なら T_max）。
+  E_rate = rate_treat − rate_ctrl。
+end note
+@enduml

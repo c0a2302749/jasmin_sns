@@ -1,0 +1,72 @@
+@startuml fig3_1_modules
+' 3モジュールの構成と Ablation の対象（fig3_1_modules）
+' 対応実装: layers/{governance,participant,sns}.py, world/ablation.py
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 13
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.6
+skinparam nodesep 90
+skinparam ranksep 95
+skinparam padding 10
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam packageStyle rectangle
+skinparam package {
+  BorderColor #333333
+  BackgroundColor #FBF1DF
+}
+hide empty members
+hide circle
+
+class "介入設定（運営）" as OP {
+  W : float
+  --
+  運営が与える介入強度
+}
+
+package "Governance" #E8EEF7 {
+  class "Governance" as GOV {
+    θ_react, k : float
+    --
+    w_eff(W) = g(W; θ_react, k)
+    <color:#C00000>ABL-REACT：k = 0</color>
+  }
+}
+
+package "SNS" #E6F2E6 {
+  class "SNS" as SNS {
+    N_i : 近傍（Participant が保持）
+    --
+    S_R(N_i) = (1/|N_i|) Σ_{j∈N_i} R_j
+    S_O(N_i) = (1/|N_i|) Σ_{j∈N_i} O_j − O_i
+  }
+}
+
+package "Participant（参加者）" #FBF1DF {
+  class "Participant" as P {
+    α, β, γ : float
+    w_sys, w_sns : float
+    b, θ_react : float
+    R_i, O_i : float
+    --
+    update_R(W_eff, S_R) = Clip(w_sys·W_eff + w_sns·S_R + b_i, 0, 1)
+    update_O(S_O, R_i) = 0.5·(tanh((O_i + α·S_O − β·R_i − γ(O_i − O_0) − 0.5)·κ) + 1)
+  }
+}
+
+OP "1" --> "1" GOV : W
+GOV -down-> P : W_eff\n<color:#C00000>ABL-SYS：w_sys = 0</color>
+SNS -down-> P : S_R, S_O\n<color:#C00000>ABL-SNS：w_sns = 0</color>\n<color:#C00000>ABL-ALPHA：α = 0</color>
+GOV .right.> SNS : × 相互参照なし
+
+legend bottom
+  近傍 N_i は Participant が保持し、SNS が R, O を集計する
+  近傍の R には W_eff の寄与が含まれる ＝ 介入が社会的影響の経路で増幅される
+  update_O が受け取る R_i は update_R の結果（係数 β）
+endlegend
+@enduml

@@ -1,0 +1,94 @@
+@startuml fig4_5_seq_experiment
+' シーケンス図② — 実験全体（図4.1 と範囲が重なるため、図4.1 を
+' スイムレーン付きアクティビティ図に置き換える場合の対になる図）
+' 照合: run/experiment.py の run()、world/build.py、run/arm.py、io_/writer.py
+'   seed（外側）→ ablation_condition → W（内側）の3重ループ
+'   ctrl（W=0）は Ablation 条件ごとに1回だけ実行し、W=0.0 の treat は再利用する
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.3
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  LifeLineBorderColor #999999
+  GroupBorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FFFDF5
+  BorderColor #BBBBBB
+}
+
+participant "scripts/\nrun_expriment.py" as S
+participant "run/\nexperiment.py" as E
+participant "config.py" as C
+participant "world/\nbuild.py" as B
+participant "rng.py" as R
+participant "world/\nablation.py" as A
+participant "run/\narm.py" as M
+participant "run/\nmetrics.py" as X
+participant "run/\nchecks.py" as K
+participant "io_/\nwriter.py" as W
+
+S -> C : load(path)
+C --> S : Config（検査済み・警告付き）
+S -> E : run(config, out_dir)
+E -> C : run_id(config)
+E -> W : write_manifest(status="running")
+note right of W
+  実行が落ちても、使った設定と状態が残る
+end note
+
+loop seed ∈ [master_seed_start, +n_seeds)
+
+  group #FDE9D4 乱数を使う区間（1シードにつき1回だけ）
+    E -> B : build_world(config, seed)
+    B -> R : streams(seed)
+    R --> B : network / init / persona / order（独立な4本）
+    B -> B : network → 初期意見 → ペルソナ → 更新順序\n（この順序を固定。NFR-2）
+    B -> A : apply_ablation(params, "none", k)
+    A --> B : Attrs（基準属性）
+    B --> E : World（読み取り専用）
+    note right of B
+      乱数を使うのはここまで。
+      以降のループは決定論的
+    end note
+  end
+
+  group #E3EDF8 乱数を使わない区間（同じ World を全条件で共有）
+    E -> W : write_static(world)
+
+    loop ablation_condition ∈ config.experiment.ablation_conditions
+      E -> A : apply_ablation(world.params, cond, k)
+      A --> E : Attrs（複製して上書き。元の params は不変）
+      E -> M : run_arm(world, attrs, W=0.0)　［ctrl］
+      M --> E : ArmRecord（ctrl）
+      E -> W : write_trajectory(ctrl, W=0.00)
+
+      loop W ∈ config.experiment.W_values
+        alt W = 0.0
+          E -> E : treat ← ctrl（同じ計算なので再実行しない）
+        else W > 0
+          E -> M : run_arm(world, attrs, W)　［treat］
+          M --> E : ArmRecord（treat）
+          E -> W : write_trajectory(treat, W)
+        end
+        E -> X : calculate_metrics(ctrl, treat, world, config, W, cond)
+        X --> E : summary 1行（E_rate, E_maj, T*, …）
+        E -> K : run_checks(ctrl, treat, W, cond, world, attrs)
+        K --> E : checks 行（経路分離・単調性・1ビット一致）
+        note right of E
+          1ペアで例外が出ても、記録して次のペアへ進む
+        end note
+      end
+    end
+  end
+
+end
+
+E -> W : write_summaries_and_checks(summaries, checks)
+E -> W : write_manifest(status="completed")
+E --> S : run_id ディレクトリのパス
+@enduml
