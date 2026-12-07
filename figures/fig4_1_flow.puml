@@ -1,0 +1,50 @@
+@startuml fig4_1_flow
+' システムの処理の流れと乱数を使う区間（fig4_1_flow）
+' 対応実装: config.py, rng.py, world/, world/ablation.py, run/{arm,metrics,checks}.py
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 13
+skinparam ArrowColor #333333
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  RoundCorner 6
+}
+skinparam partition {
+  BorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FFFDF5
+  BorderColor #BBBBBB
+}
+
+partition "乱数基盤・世界生成（乱数を消費するのは③のみ）" #FBF1DF {
+  :① 設定の読込・検査（config.py）;
+  :② 乱数ストリームの生成（rng.py）\nマスターシード → 独立な4本;
+  :③ 世界の生成（world/）\nネットワーク → 初期意見 → 性格 → 更新順序;
+  note right
+    世界は、シードごとに 1 回だけ生成する
+    ここで乱数をすべて使い切る
+  end note
+}
+
+partition "決定論的（乱数を使わない）" #E8EEF7 {
+  :④ Ablation 条件の適用（ablation.py）\n固定属性の配列を複製して上書き;
+  fork
+    :⑤ 意見更新\n介入あり（W > 0）;
+  fork again
+    :⑤ 意見更新\n介入なし（W = 0）;
+  end fork
+  :⑥ 因果効果・分極化指標の計算（metrics.py）;
+  note right
+    評価時刻 T* は両アームが収束した最初のターン
+    （未収束なら T_max。下限 T_min = 10）
+    同一の世界を共有し、異なるのは介入強度 W だけ
+  end note
+  :⑦ 不変条件の検査・結果の書き出し;
+  note right
+    単調性・1ビット一致などを機械的に確認
+  end note
+}
+@enduml

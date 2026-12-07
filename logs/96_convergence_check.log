@@ -1,0 +1,67 @@
+commit=d749ffe47f22c408b76e375d573714a74ef05520 DIRTY
+config=configs/main_o0_080_grid.yaml
+uncommitted:
+M artifacts/README.md
+ M artifacts/e2_decompose_d_ext.csv
+ M artifacts/e2_decompose_d_ext_confirm.csv
+ M artifacts/e3_near_threshold.csv
+ M artifacts/e3_near_threshold_confirm.csv
+ M artifacts/e3_theta_share_table.tex
+ M artifacts/peak_plateau.csv
+ M artifacts/peak_plateau_confirm.csv
+ M artifacts/peak_sweep.csv
+ M artifacts/peak_sweep_confirm.csv
+ M artifacts/peak_sweep_summary.csv
+ M artifacts/peak_sweep_summary_confirm.csv
+ A figures/fig3_1_modules.png
+ A figures/fig3_1_modules.puml
+ A figures/fig4_1_flow.png
+ A figures/fig4_1_flow.puml
+ M logs/README.md
+?? logs/96_convergence_check.log
+?? scripts/convergence_check.py
+convergence_check runs=['run_20261021_214837_bbf0', 'run_20261021_214837_2a85']
+------------------------------------------------------------------------------------------------
+run_20261021_214837_bbf0: 3150 組（6300 実行）、T* の範囲 13–51
+  条件別 T*: none 13–16 / ABL-SYS 13–16 / ABL-SNS 14–21 / ABL-ALPHA 19–29 / ABL-SNS+ALPHA 40–51
+run_20261021_214837_2a85: 3150 組（6300 実行）、T* の範囲 13–51
+  条件別 T*: none 13–18 / ABL-SYS 13–18 / ABL-SNS 14–20 / ABL-ALPHA 19–27 / ABL-SNS+ALPHA 43–51
+
+[確認] R だけの再計算 vs trajectory/ の保存ターン
+  run_20261021_214837_bbf0 seed=0   none           W=0.60 treat max|Δ|=0.0e+00
+  run_20261021_214837_bbf0 seed=0   none           W=0.70 treat max|Δ|=0.0e+00
+  run_20261021_214837_bbf0 seed=0   none           W=0.00 ctrl  max|Δ|=0.0e+00
+  run_20261021_214837_bbf0 seed=0   ABL-SNS+ALPHA  W=1.00 treat max|Δ|=0.0e+00
+  run_20261021_214837_bbf0 seed=7   none           W=0.60 treat max|Δ|=0.0e+00
+  run_20261021_214837_bbf0 seed=7   none           W=0.70 treat max|Δ|=0.0e+00
+  run_20261021_214837_bbf0 seed=7   none           W=0.00 ctrl  max|Δ|=0.0e+00
+  run_20261021_214837_bbf0 seed=7   ABL-SNS+ALPHA  W=1.00 treat max|Δ|=0.0e+00
+  run_20261021_214837_2a85: trajectory/ が無いため省略
+  run_20261021_214837_2a85: trajectory/ が無いため省略
+  最大差 0.0e+00（8 組）
+  注: run_20261021_214837_2a85 は trajectory/ を保存していないため、一致検証は軌跡を持つ run のみ。軌跡を持たない run の max|ΔR| は再計算値であり、軌跡とは突き合わせていない。
+
+================================================================================================
+T* での max_i|R_i(t+1)-R_i(t)|
+================================================================================================
+  run_20261021_214837_bbf0: 組 3150, 最大 2.403e-05 (ctrl 7.338e-06 / treat 2.403e-05)
+      none           最大 2.403e-05
+      ABL-SYS        最大 7.338e-06
+      ABL-SNS        最大 0.000e+00
+      ABL-ALPHA      最大 4.595e-08
+      ABL-SNS+ALPHA  最大 0.000e+00
+  run_20261021_214837_2a85: 組 3150, 最大 1.753e-05 (ctrl 5.879e-06 / treat 1.753e-05)
+      none           最大 1.753e-05
+      ABL-SYS        最大 5.879e-06
+      ABL-SNS        最大 0.000e+00
+      ABL-ALPHA      最大 5.329e-08
+      ABL-SNS+ALPHA  最大 0.000e+00
+
+  全体の最大 2.403e-05  (run_20261021_214837_bbf0 seed=10 W=0.50 none)
+
+================================================================================================
+T_max 到達（t_conv = None）の件数
+================================================================================================
+  介入なし 300 実行中 0 件 / 介入あり 6300 実行中 0 件
+  T* の最小 13 / 最大 51 (ABL-SNS+ALPHA, run_20261021_214837_bbf0, W=0.00, seed=1)
+  条件別 T*: none 13–18 / ABL-SYS 13–18 / ABL-SNS 14–21 / ABL-ALPHA 19–29 / ABL-SNS+ALPHA 40–51

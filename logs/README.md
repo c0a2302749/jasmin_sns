@@ -88,6 +88,7 @@
 | `11_check_emaj.log` / `63_ci_emaj.log` / `64_emaj_rates.log` | `scripts/check_emaj_rates.py` / `scripts/analyze_ci_emaj.py`（賛成率の効果と CI） |
 | `18_ci_mu05.log` `19_ci_mu09.log` `48_ci_o0_08.log` | 同上の CI を mu / O0 別に出したもの |
 | `54_run_rest.log` | 主実験の残りを並列で流したランナー。`[start]/[done] rc=` で各 run の成否が分かる |
+| `96_convergence_check.log` | `scripts/convergence_check.py --run <探索> <確認> --verify`（`--run` は1回だけ書き、run を並べる）。$T^*$ での $\max_i|R_i(T^*)-R_i(T^*-1)|$ の最大値（2.4e-5）と $T_{\mathrm{max}}$ 到達件数（0件）、条件別の $T^*$ の範囲（none 13–16/13–18、ABL-SNS+ALPHA 40–51/43–51）。RQ3・「介入効果（シナリオ1）」項の数値の出典 |
 
 ## 6. E1（事前事後比較の偏り）
 

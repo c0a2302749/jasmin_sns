@@ -1,0 +1,77 @@
+@startuml fig4_3_packages
+' パッケージ（コンポーネント）図 — 依存方向・参照禁止・書き込みの所在
+' 図A.1（ディレクトリ構成のツリー）の代わり、または 4.2.1 項への追加。
+' 照合: src/ の import 文（config, rng, world, layers, run, io_, analysis）
+'   config.py     : 標準ライブラリ + yaml のみ（src 内への依存なし）
+'   rng.py        : numpy のみ
+'   layers/*.py   : いずれも numpy のみ（3ファイル間に import はない）
+'   world/build.py: config, rng, world.{network,persona,ablation}
+'   run/arm.py    : config, layers/*, world.{build,ablation}
+'   run/*         : 相互に arm → metrics, checks、experiment → 全部
+'   io_/writer.py : config, io_/schema, run.arm（ArmRecord 型）, world/build（World 型）
+'   analysis/*    : analysis/stats, run.arm, layers/governance
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 13
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.5
+skinparam componentStyle rectangle
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam padding 8
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  FontSize 12
+}
+hide stereotype
+
+top to bottom direction
+
+component "config.py\n\nload() / run_id()\n設定の検査（2段階）" as cfg #F2F2F2
+component "rng.py\n\nstreams()\n4本の Generator" as rng #F2F2F2
+
+component "world/\n\nnetwork.py  persona.py\nablation.py  build.py\n（build_world が集約点）" as world #FFF3DC
+
+component "layers/\n\ngovernance.py  sns.py\nparticipant.py\n（相互参照なし）" as layers #E9F3E6
+
+component "run/\n\narm.py  metrics.py\nchecks.py  experiment.py\n（arm のみが書き込む）" as run #E3EDF8
+
+component "io_/\n\nschema.py（列名・型の正典）\nwriter.py（Parquet）" as io #E8EEF7
+
+component "analysis/\n\nstats.py  report.py\npersona_select.py" as ana #F7F2F9
+
+world --> cfg : 設定値
+world --> rng : 乱数（世界生成の1回だけ）
+run --> world : World（読み取り専用）
+run --> layers : 3モジュールを呼ぶ
+run --> cfg : パラメータ
+run --> io : 書き出し
+io ..> run : ArmRecord（型のみ）
+io ..> world : World（型のみ）
+io --> cfg : 設定を manifest に記録
+ana --> run : ArmRecord
+ana --> layers : W_eff の再計算
+
+note bottom of layers
+  layers の3モジュールは互いを import しない
+  （governance ⇄ sns、participant → 他2つ のいずれも無い）。
+  状態は引数で受け取り、値だけを返す純粋関数。
+end note
+
+note top of run
+  更新ループ中の状態配列の書き込みは run/arm.py の1箇所だけ。
+  World / Attrs は生成時に writeable=False で凍結され、
+  他はすべて読み取りのみ。
+end note
+
+note bottom of cfg
+  config と rng は src 内のどのモジュールにも依存しない（最下層）。
+  外部ライブラリ: numpy, networkx, scipy, pyyaml, polars, matplotlib
+end note
+
+legend bottom right
+  実線: 呼び出し・値の受け渡し ／ 破線: 型の参照のみ
+endlegend
+@enduml

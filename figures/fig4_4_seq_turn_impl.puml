@@ -1,0 +1,101 @@
+@startuml fig4_4_seq_turn_impl
+' シーケンス図① — 1アーム・1ターンの更新（4.4 節の擬似コードと対）
+' 照合: run/arm.py の run_arm()、layers/{governance,sns,participant}.py
+'   W_eff はターンループの外で1回だけ計算する（governance は参加者ごとには呼ばれない）
+'   R を先に計算し、その新しい R で O を計算する（A1）
+'   gauss_seidel: O_read, R_read はインプレース更新される配列そのもの
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.3
+skinparam sequence {
+  ParticipantBackgroundColor #FFFFFF
+  ParticipantBorderColor #333333
+  LifeLineBorderColor #999999
+  GroupBorderColor #333333
+}
+skinparam note {
+  BackgroundColor #FFFDF5
+  BorderColor #BBBBBB
+}
+
+participant "run/arm.py\nrun_arm()" as arm
+participant "layers/governance.py" as gov
+participant "layers/sns.py" as sns
+participant "layers/participant.py" as par
+participant "O, R の配列\n（in-place）" as arr
+
+== アーム実行の前（乱数は使わない） ==
+
+arm -> gov : w_of_t(0, W)
+arm -> gov : calculate_w_eff(W, θ_react, k)
+activate gov
+gov --> arm : W_eff（参加者ごと）, リアクタンス発動人数
+deactivate gov
+note right of gov
+  max(0, W − (1+k)·max(0, W − θ_react))
+  ターンループの外で1回だけ計算し、
+  以降は W_eff[i] を参照するだけ
+end note
+
+arm -> arr : O[0] ← O0, R[0] ← Clip(b, 0, 1)
+note right of arr
+  ターン0では介入も社会的影響も働かない（A0）
+end note
+
+== ターンループ ==
+
+loop t = 0 … T_max−1
+
+  note over arm
+    π_t = update_order[t]（全ターン分を世界生成時に固定）
+    O_read, R_read ← 配列そのもの（ガウス＝ザイデル型）
+  end note
+
+  loop i ∈ π_t（この順に1人ずつ）
+
+    arm -> sns : social_signals(i, N_i, O_read, R_read)
+    activate sns
+    sns --> arm : S_O = mean(O_read[N_i]) − O_read[i]\nS_R = mean(R_read[N_i])
+    deactivate sns
+
+    arm -> par : update_R(w_sys[i], W_eff[i], w_sns[i], S_R, b[i])
+    activate par
+    par --> arm : R_i（新しい値。Clip 済み）
+    deactivate par
+    note right of par
+      R を先に計算する（A1）。
+      γ(O − O0) の O は O(t) を参照する（A4）
+    end note
+
+    arm -> par : update_O(O_read[i], O0[i], α, β, γ, S_O, R_i)
+    activate par
+    par --> arm : O_i(t+1)
+    deactivate par
+    note right of par
+      update_O が受け取る R_i は、
+      直前に計算した新しい R
+    end note
+
+    arm -> arr : O_curr[i] ← O_i(t+1), R_curr[i] ← R_i
+
+  end
+
+  arm -> arr : O[t+1] ← O_curr, R[t+1] ← R_curr
+  arm -> arm : Δ = max|O(t+1) − O(t)| を記録\n（T_min 以降に Δ < ε なら収束ターン t+1 を保存）
+
+end
+
+note over sns, arr
+  SNS が読む近傍 j は、すでに更新済みなら t+1 の値、
+  まだ更新していなければ t の値を読む（非同期逐次更新、A2）。
+  同期更新（jacobi、検証専用）では O[t], R[t] だけを読む。
+end note
+
+note over arm
+  途中で収束しても打ち切らず、T_max まで実行して軌跡を残す（A10）。
+  評価時刻 T* は metrics.py が2アームの軌跡から事後に決める。
+end note
+@enduml

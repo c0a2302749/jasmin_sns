@@ -67,6 +67,7 @@ CSV の sha256・git commit・行数を記録している（CSV が差し替わ�
 
 | 掲載箇所 | 出典 |
 |---|---|
+| RQ3・「介入効果（シナリオ1）」項（$T^*$ での $\max_i|R_i(T^*)-R_i(T^*-1)|$ の最大値と $T_{\mathrm{max}}$ 到達件数） | `run_20261021_214837_bbf0` / `run_20261021_214837_2a85`（`logs/96_convergence_check.log`、`scripts/convergence_check.py`） |
 | 付録C `tab:s2_points`、`fig:scenario2_erate` | `run_20261028_141015_7d9e` / `run_20261028_141710_fb5a`（`logs/91_`, `logs/92_`） |
 | 付録C `tab:sensitivity_analysis`、`fig:sensitivity_ratio` | `configs/sens_*` の22 run（`logs/67_sensitivity.log` ほか） |
 | 付録C `tab:crn_effect`、`fig:crn_variance` | `run_20261021_222255_c081`（`logs/61_compare_crn.log`） |

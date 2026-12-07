@@ -1,0 +1,150 @@
+@startuml fig4_6_classes
+' クラス図 — 実際のクラス名・dataclass の有無（src と照合済み）
+'   Config ほか設定値クラス: src/config.py（すべて frozen dataclass）
+'   ParticipantParams       : src/world/persona.py（frozen）※ クラス名 Persona は存在しない
+'   Attrs / Ablation        : src/world/ablation.py（frozen / StrEnum）
+'   World                   : src/world/build.py（frozen）
+'   ArmRecord               : src/run/arm.py（frozen）※ クラス名 Trajectory は存在しない
+'   layers/*                : クラスではなくモジュール関数のみ
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.3
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  HeaderBackgroundColor #F2F2F2
+}
+hide empty members
+hide circle
+skinparam nodesep 45
+skinparam ranksep 55
+
+top to bottom direction
+
+class Config <<frozen>> {
+    + model : ModelConfig
+    + network : NetworkConfig
+    + init_opinion : InitOpinionConfig
+    + personas : PersonaConfig
+    + experiment : ExperimentConfig
+    + stopping : StoppingConfig
+    + metrics : MetricsConfig
+    + logging : LoggingConfig
+    + warnings : tuple[str, ...]
+    + source_path : str
+    __
+    load(path) {static} : Config
+    run_id(config) {static} : str
+  }
+class ConfigError <<exception>>
+
+note right of Config
+  config.py（すべて frozen dataclass）。
+  load() / run_id() はモジュール関数。
+end note
+
+package "world/" #FFF3DC {
+  class "build.py" as Build <<module>> {
+    build_world(config, seed) {static} : World
+    init_opinions(config, rng) {static} : (ndarray, int)
+    update_orders(n, T_max, rng) {static} : ndarray
+  }
+  class ParticipantParams <<frozen>> {
+    + persona : str
+    + alpha, beta, gamma : float
+    + w_sys, w_sns : float
+    + b : float
+    + theta_react : float
+  }
+  class Attrs <<frozen>> {
+    + alpha, beta, gamma : ndarray
+    + w_sys, w_sns : ndarray
+    + b : ndarray
+    + theta_react : ndarray
+    + k_react : float
+    + condition : Ablation
+    __
+    __post_init__() : 全配列を writeable=False
+  }
+  enum Ablation {
+    NONE = "none"
+    SYS = "ABL-SYS"
+    SNS = "ABL-SNS"
+    ALPHA = "ABL-ALPHA"
+    SNS_ALPHA = "ABL-SNS+ALPHA"
+    REACT = "ABL-REACT"
+  }
+  class World <<frozen>> {
+    + seed : int
+    + neighbors : tuple[ndarray, ...]
+    + params : list[ParticipantParams]
+    + attrs : Attrs
+    + O0, R0 : ndarray（writeable=False）
+    + update_order : ndarray (T_max, n)
+    + n_clipped_O0 : int
+  }
+}
+
+package "layers/（クラスなし。モジュール関数のみ）" #E9F3E6 {
+  class "governance.py" as Gov <<module>> {
+    w_of_t(t, W) {static} : float
+    calculate_w_eff(W, θ_react, k) {static} : (ndarray, int)
+  }
+  class "sns.py" as Sns <<module>> {
+    social_signals(i, N, O, R) {static} : (float, float)
+  }
+  class "participant.py" as Par <<module>> {
+    update_R(w_sys, W_eff, w_sns, S_R, b, clip) {static} : (float, float)
+    update_O(O_i, O0_i, α, β, γ, S_O, R_i, S) {static} : (float, dict | None)
+  }
+}
+
+package "run/（アームの実行と結果）" #E3EDF8 {
+  class "arm.py" as Arm <<module>> {
+    run_arm(world, attrs, W, config, debug, clip_R) {static} : ArmRecord
+  }
+  class ArmRecord <<frozen>> {
+    + O, R : ndarray (T_max+1, n)
+    + W_eff : ndarray (n,)
+    + S_O, S_R : ndarray (T_max, n)
+    + max_delta : ndarray (T_max,)
+    + t_conv : int | None
+    + n_clipped_R : int
+    + n_reactance_active : int
+    + terms : dict[str, ndarray] | None
+  }
+}
+
+Build ..> Config
+Build ..> Ablation : 基準条件 none
+Build --> World : 生成
+World *-- Attrs : 「none」の基準属性
+World o-- ParticipantParams : n 人分
+Attrs ..> ParticipantParams : apply_ablation が複製
+Attrs --> Ablation : condition
+Config ..> ConfigError : 検査で送出
+
+Arm ..> World : 読み取り
+Arm ..> Attrs : 読み取り
+Arm ..> Gov : W_eff
+Arm ..> Sns : S_O, S_R
+Arm ..> Par : R, O
+Arm --> ArmRecord : 生成
+
+note right of ParticipantParams
+  ペルソナ表（YAML）は実行時に読むだけ。
+  クラス Persona は存在せず、参加者1人分の
+  固定属性が ParticipantParams。
+end note
+
+note right of ArmRecord
+  クラス Trajectory は存在しない。
+  ターン別の軌跡は ArmRecord が保持し、
+  io_/writer.py が TRAJECTORY_SCHEMA で
+  Parquet に落とす。
+end note
+@enduml
