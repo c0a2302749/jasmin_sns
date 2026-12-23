@@ -15,10 +15,9 @@ docs/md/
 # LaTeX sources are not published to git
 latex/
 
-# Large hive run artifacts (trajectory/static/report images are bulk or regenerable)
-runs/*/trajectory/
-runs/*/static/
-runs/*/report/*.png
+# 実験結果と作業用ファイルは git に追跡しない
+runs/
+out/
 
 # 1行ランナーログ（出力先 run_id は runs/<id>/manifest.json と runs/README.md にある）
 logs/e_*.log
@@ -27,10 +26,3 @@ logs/r[0-9]*_*.log
 # legacy: 再計算時代の生 JSONL（aggregate_sens.py 専用。2026-12-02 に削除済み）
 logs/raw_*/
 
-# 論文ビルド/検証用の使い捨てスクリプトと中間画像。
-# latex が名前を出す2本と図5.2の出力だけ追跡する
-out/*
-!out/fig5_2_opinion_dynamics.png
-!out/fig5_2_opinion_dynamics.pdf
-!out/_add_missing_tables.py
-!out/_add_d_internal.py
