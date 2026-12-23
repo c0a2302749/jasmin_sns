@@ -67,7 +67,8 @@ def run(config: Config, out_dir: str | Path) -> Path:
                 attrs = apply_ablation(world.params, Ablation(condition), config.model.k_react)
 
                 # 統制アーム (W=0.0) は各 Ablation 条件につき1回だけ実行する
-                ctrl_record = run_arm(world, attrs, W=0.0, config=config, debug=debug)
+                ctrl_record = run_arm(world, attrs, W=0.0, config=config, debug=debug,
+                                      clip_R=config.model.clip_R)
                 write_trajectory(
                     record=ctrl_record, seed=world.seed, W_level=0.0,
                     ablation=condition, arm="ctrl", config=config, out_dir=out_path
@@ -81,7 +82,9 @@ def run(config: Config, out_dir: str | Path) -> Path:
                             # W=0.0 の場合は統制アームと完全に同一のため再計算をスキップ
                             treat_record = ctrl_record
                         else:
-                            treat_record = run_arm(world, attrs, W=W, config=config, debug=debug)
+                            treat_record = run_arm(world, attrs, W=W, config=config,
+                                                   debug=debug,
+                                                   clip_R=config.model.clip_R)
                             write_trajectory(
                                 record=treat_record, seed=world.seed, W_level=W,
                                 ablation=condition, arm="treat", config=config, out_dir=out_path

@@ -137,6 +137,10 @@ def calculate_metrics(
         "n_clipped_R_treat": treat.n_clipped_R,
         "n_clipped_R_ctrl": ctrl.n_clipped_R,
         "n_reactance_active": treat.n_reactance_active,
+        "rate_init": float(np.mean(world.O0 >= theta)),
+        "rate_ctrl": rate_ctrl,
+        "rate_treat": rate_treat,
+        "mean_w_eff_treat": float(np.mean(treat.W_eff)),
     }
 
 

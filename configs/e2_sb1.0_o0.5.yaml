@@ -1,0 +1,45 @@
+# E2: 介入なしの変化Dの内訳 (b_scale=1.0, O0平均=0.5). W=0のみ。b_scale x alpha x w_sns の3要因(2x2x2=8セル)。
+# 既存2x2(b x alpha)に ABL-SNS(w_sns=0) と ABL-SNS+ALPHA(孤立: alpha=0かつw_sns=0) を追加。
+# docs/plan_e1_e3_20261022.md 参照。値は configs が正典（NFR-5）。
+model:
+  S: 2.0
+  k_react: 1.0
+  T_max: 500
+  T_min: 10
+  eps: 1.0e-4
+  clip_R: true
+
+network:
+  n: 100
+  k: 4
+  p: 0.15
+  max_tries: 100
+  kind: ws
+
+init_opinion:
+  mean: 0.5
+  std: 0.1
+
+personas:
+  table: persona_A
+  concentration_nu: 10.0
+  theta_react_override: null
+  b_scale: 1.0
+
+experiment:
+  master_seed_start: 0
+  n_seeds: 30
+  W_values: [0.0]
+  ablation_conditions: [none, ABL-ALPHA, ABL-SNS, ABL-SNS+ALPHA]
+
+stopping:
+  update_mode: gauss_seidel
+
+metrics:
+  theta: 0.5
+  bootstrap_B: 10000
+  bootstrap_seed: 12345
+
+logging:
+  log_every: 1
+  debug_terms: false

@@ -11,3 +11,18 @@ wheels/
 .venv
 docs/md/
 .mypy_cache/
+
+# LaTeX sources are not published to git
+latex/
+
+# 実験結果と作業用ファイルは git に追跡しない
+runs/
+out/
+
+# 1行ランナーログ（出力先 run_id は runs/<id>/manifest.json と runs/README.md にある）
+logs/e_*.log
+logs/r[0-9]*_*.log
+
+# legacy: 再計算時代の生 JSONL（aggregate_sens.py 専用。2026-12-02 に削除済み）
+logs/raw_*/
+

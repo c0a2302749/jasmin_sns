@@ -1,0 +1,186 @@
+commit=e44dcf32c4a9c19ae5d53caf62eae1665ea4584f DIRTY
+config=-
+uncommitted:
+M .gitignore
+ M AGENTS.md
+ D artifacts/hashes_3f86_seeds60-89.json
+ D artifacts/hashes_e4bd_seeds0-29.json
+ D artifacts/schema_summary_seeds0-29_e4bd.csv
+ D artifacts/schema_summary_seeds60-89_3f86.csv
+ M configs/MAIN_EXPERIMENT_NOTE.txt
+ M configs/default.yaml
+ M configs/default_W6.yaml
+ M configs/main_o0_080.yaml
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/export_schema_csv.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/config.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/conftest.py
+ M tests/test_analysis.py
+ M tests/test_config.py
+ M tests/test_world.py
+?? artifacts/README.md
+?? artifacts/hashes_2a85_seeds60-89.json
+?? artifacts/hashes_bbf0_seeds0-29.json
+?? artifacts/legacy/
+?? artifacts/schema_summary_seeds0-29_bbf0.csv
+?? artifacts/schema_summary_seeds60-89_2a85.csv
+?? configs/b1b_mu07.yaml
+?? configs/b1b_mu09.yaml
+?? configs/b2_no_clip.yaml
+?? configs/b2_theta05.yaml
+?? configs/c_ba.yaml
+?? configs/c_er.yaml
+?? configs/c_n200.yaml
+?? configs/c_n50.yaml
+?? configs/c_n500.yaml
+?? configs/c_persona_B.yaml
+?? configs/c_persona_C.yaml
+?? configs/crn_independent.yaml
+?? configs/main_o0_080_grid.yaml
+?? configs/sens_S_10.yaml
+?? configs/sens_S_15.yaml
+?? configs/sens_S_25.yaml
+?? configs/sens_initmean_03.yaml
+?? configs/sens_initmean_05.yaml
+?? configs/sens_initmean_07.yaml
+?? configs/sens_initmean_085.yaml
+?? configs/sens_knet_10.yaml
+?? configs/sens_knet_2.yaml
+?? configs/sens_knet_6.yaml
+?? configs/sens_kreact_00.yaml
+?? configs/sens_kreact_05.yaml
+?? configs/sens_kreact_15.yaml
+?? configs/sens_kreact_20.yaml
+?? configs/sens_p_000.yaml
+?? configs/sens_p_005.yaml
+?? configs/sens_p_010.yaml
+?? configs/sens_p_030.yaml
+?? configs/sens_p_100.yaml
+?? configs/sens_std_005.yaml
+?? configs/sens_std_015.yaml
+?? configs/sens_std_020.yaml
+?? logs/50_grid_runner.log
+?? logs/50_main_grid_seeds0-29.log
+?? logs/51_main_grid_seeds60-89.log
+?? logs/52_report_seeds0-29.log
+?? logs/53_report_seeds60-89.log
+?? logs/54_run_rest.log
+?? logs/60_decompose_seeds60-89.log
+?? logs/r54_crn_independent.log
+?? logs/r55_b2_no_clip.log
+?? logs/r56_b2_theta05.log
+?? logs/r57_b1b_mu07.log
+?? logs/r58_b1b_mu09.log
+?? logs/r59_c_n50.log
+?? logs/r60_c_n200.log
+?? logs/r61_c_n500.log
+?? logs/r62_c_er.log
+?? logs/r63_c_ba.log
+?? logs/r64_c_persona_B.log
+?? logs/r65_c_persona_C.log
+?? logs/r66_sens_S_10.log
+?? logs/r66_sens_S_15.log
+?? logs/r66_sens_S_25.log
+?? logs/r66_sens_initmean_03.log
+?? logs/r66_sens_initmean_05.log
+?? logs/r66_sens_initmean_07.log
+?? logs/r66_sens_initmean_085.log
+?? logs/r66_sens_knet_10.log
+?? logs/r66_sens_knet_2.log
+?? logs/r66_sens_knet_6.log
+?? logs/r66_sens_kreact_00.log
+?? logs/r66_sens_kreact_05.log
+?? logs/r66_sens_kreact_15.log
+?? logs/r66_sens_kreact_20.log
+?? logs/r66_sens_p_000.log
+?? logs/r66_sens_p_005.log
+?? logs/r66_sens_p_010.log
+?? logs/r66_sens_p_030.log
+?? logs/r66_sens_p_100.log
+?? logs/r66_sens_std_005.log
+?? logs/r66_sens_std_015.log
+?? logs/r66_sens_std_020.log
+?? runs/run_20261021_214837_2a85/
+?? runs/run_20261021_214837_bbf0/
+?? runs/run_20261021_222255_7ac7/
+?? runs/run_20261021_222255_b12c/
+?? runs/run_20261021_222255_c081/
+?? runs/run_20261021_223419_1a04/
+?? runs/run_20261021_223419_6b62/
+?? runs/run_20261021_223419_a9b7/
+?? runs/run_20261021_223419_b9d3/
+?? runs/run_20261021_224103_60bd/
+?? runs/run_20261021_224103_d2b1/
+?? runs/run_20261021_224103_e7dd/
+?? runs/run_20261021_224103_f1aa/
+?? runs/run_20261021_225544_0540/
+?? runs/run_20261021_225544_5234/
+?? runs/run_20261021_225544_7be1/
+?? runs/run_20261021_225725_02ed/
+?? runs/run_20261021_225725_3ca5/
+?? runs/run_20261021_225850_2a41/
+?? runs/run_20261021_225911_2f7e/
+?? runs/run_20261021_225912_f32e/
+?? runs/run_20261021_230038_e7cc/
+?? runs/run_20261021_230100_0359/
+?? runs/run_20261021_230101_be65/
+?? runs/run_20261021_230234_3e81/
+?? runs/run_20261021_230254_bbb2/
+?? runs/run_20261021_230256_4e7d/
+?? runs/run_20261021_230436_0d2b/
+?? runs/run_20261021_230459_e7af/
+?? runs/run_20261021_230504_d463/
+?? runs/run_20261021_230638_33ec/
+?? runs/run_20261021_230659_b454/
+?? runs/run_20261021_230702_8714/
+?? runs/run_20261021_230827_48b1/
+?? runs/run_20261021_230845_6df9/
+?? runs/run_20261021_230847_9d1b/
+?? scripts/hive.py
+?? tests/test_experiment.py
+run=run_20261021_214837_2a85
+------------------------------------------------------------------------------------------------
+======================================================================================================================
+総効果の分解 (hive): run=run_20261021_214837_2a85 seeds=60..89 (30) W点=20 B=10000
+主指標 dO_mean / 副指標 E_rate。増幅分=E_total-E_direct (対ペア差の95%CI)
+======================================================================================================================
+  W      E_total   E_direct  増幅分dE[95%CI]            増幅割合   dO_total  dO_direct dO増幅[95%CI]   n
+  0.05   -0.02667  -0.00133  -0.02533 [-0.03200,-0.01900]    0.95  -0.02828  -0.01972  -0.00856 [-0.00887,-0.00825]   30
+  0.10   -0.05400  -0.00200  -0.05200 [-0.05900,-0.04467]    0.96  -0.05342  -0.03665  -0.01677 [-0.01739,-0.01616]   30
+  0.15   -0.08133  -0.00467  -0.07667 [-0.08667,-0.06700]    0.94  -0.07563  -0.05130  -0.02433 [-0.02522,-0.02344]   30
+  0.20   -0.10400  -0.00600  -0.09800 [-0.10900,-0.08733]    0.94  -0.09502  -0.06398  -0.03104 [-0.03217,-0.02993]   30
+  0.25   -0.12567  -0.00900  -0.11667 [-0.12700,-0.10667]    0.93  -0.11195  -0.07496  -0.03699 [-0.03832,-0.03567]   30
+  0.30   -0.14900  -0.01267  -0.13633 [-0.14667,-0.12567]    0.91  -0.12660  -0.08444  -0.04216 [-0.04367,-0.04068]   30
+  0.35   -0.16467  -0.01533  -0.14933 [-0.16133,-0.13733]    0.91  -0.13908  -0.09249  -0.04659 [-0.04827,-0.04496]   30
+  0.40   -0.17600  -0.01867  -0.15733 [-0.16933,-0.14500]    0.89  -0.14923  -0.09900  -0.05023 [-0.05210,-0.04845]   30
+  0.45   -0.18967  -0.02133  -0.16833 [-0.18167,-0.15500]    0.89  -0.15705  -0.10395  -0.05310 [-0.05515,-0.05115]   30
+  0.50   -0.19900  -0.02333  -0.17567 [-0.18900,-0.16200]    0.88  -0.16244  -0.10726  -0.05518 [-0.05741,-0.05304]   30
+  0.55   -0.20533  -0.02567  -0.17967 [-0.19267,-0.16600]    0.87  -0.16540  -0.10891  -0.05649 [-0.05888,-0.05416]   30
+  0.60   -0.20600  -0.02633  -0.17967 [-0.19300,-0.16600]    0.87  -0.16562  -0.10878  -0.05684 [-0.05936,-0.05439]   30
+  0.65   -0.20267  -0.02300  -0.17967 [-0.19233,-0.16667]    0.89  -0.16336  -0.10695  -0.05641 [-0.05900,-0.05386]   30
+  0.70   -0.19267  -0.02167  -0.17100 [-0.18467,-0.15733]    0.89  -0.15879  -0.10365  -0.05514 [-0.05779,-0.05255]   30
+  0.75   -0.18267  -0.02000  -0.16267 [-0.17600,-0.14933]    0.89  -0.15238  -0.09911  -0.05327 [-0.05591,-0.05071]   30
+  0.80   -0.17067  -0.01667  -0.15400 [-0.16633,-0.14133]    0.90  -0.14439  -0.09344  -0.05095 [-0.05351,-0.04845]   30
+  0.85   -0.15933  -0.01467  -0.14467 [-0.15700,-0.13200]    0.91  -0.13516  -0.08696  -0.04820 [-0.05066,-0.04578]   30
+  0.90   -0.14467  -0.01133  -0.13333 [-0.14400,-0.12267]    0.92  -0.12508  -0.08004  -0.04504 [-0.04737,-0.04273]   30
+  0.95   -0.13167  -0.00800  -0.12367 [-0.13400,-0.11367]    0.94  -0.11438  -0.07294  -0.04144 [-0.04363,-0.03929]   30
+  1.00   -0.11367  -0.00700  -0.10667 [-0.11633,-0.09633]    0.94  -0.10336  -0.06576  -0.03760 [-0.03964,-0.03560]   30
+
+  経路別の目安 (0.5 と 1.0): R経路=E_C2-E_direct / O経路=E_C1-E_direct / 交互作用
+    W=0.50(n=30): R経路 -0.06233 / O経路 -0.20433 / 交互作用 +0.09100 (E_total=-0.19900)
+    W=1.00(n=30): R経路 -0.02767 / O経路 -0.17067 / 交互作用 +0.09167 (E_total=-0.11367)

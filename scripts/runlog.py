@@ -9,12 +9,13 @@ import subprocess
 from pathlib import Path
 
 
-def log_header(config=None, extra: str = "") -> str:
+def log_header(config=None, extra: str = "", run_id: str | None = None) -> str:
     """再現性ヘッダをstdoutに出し、本文も返す。
 
     Args:
         config: Config（source_path を記録する。None可）。
         extra: 追加で記録する1行（シード範囲等）。
+        run_id: hive run の run_id（run から集計する場合は必ず渡す）。
     """
     root = Path(__file__).resolve().parents[1]
     try:
@@ -30,6 +31,8 @@ def log_header(config=None, extra: str = "") -> str:
         f"commit={commit}" + (" DIRTY" if dirty else " clean"),
         f"config={getattr(config, 'source_path', '-')}",
     ]
+    if run_id:
+        lines.append(f"run_id={run_id}")
     if dirty:
         lines.append("uncommitted:\n" + dirty)
     if extra:

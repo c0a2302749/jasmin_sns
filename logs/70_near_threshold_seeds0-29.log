@@ -1,0 +1,452 @@
+commit=a26889fc00ed99a83cb0966f720689e5d42b6846 DIRTY
+config=-
+uncommitted:
+A artifacts/README.md
+ A artifacts/hashes_2a85_seeds60-89.json
+ A artifacts/hashes_bbf0_seeds0-29.json
+ R artifacts/hashes_3f86_seeds60-89.json -> artifacts/legacy/hashes_3f86_seeds60-89.json
+ R artifacts/hashes_e4bd_seeds0-29.json -> artifacts/legacy/hashes_e4bd_seeds0-29.json
+ R artifacts/schema_summary_seeds0-29_e4bd.csv -> artifacts/legacy/schema_summary_seeds0-29_e4bd.csv
+ R artifacts/schema_summary_seeds60-89_3f86.csv -> artifacts/legacy/schema_summary_seeds60-89_3f86.csv
+ A artifacts/schema_summary_seeds0-29_bbf0.csv
+ A artifacts/schema_summary_seeds60-89_2a85.csv
+ A logs/50_grid_runner.log
+ A logs/50_main_grid_seeds0-29.log
+ A logs/51_main_grid_seeds60-89.log
+ A logs/52_report_seeds0-29.log
+ A logs/53_report_seeds60-89.log
+ A logs/54_run_rest.log
+ A logs/60_decompose_seeds60-89.log
+ A logs/61_compare_crn.log
+ A logs/62_b1.log
+ A logs/63_ci_emaj.log
+ A logs/64_emaj_rates.log
+ A logs/65_b2.log
+ A logs/66_c_robustness.log
+ A logs/67_sensitivity.log
+ A logs/81_c2_.log
+ A logs/r54_crn_independent.log
+ A logs/r55_b2_no_clip.log
+ A logs/r56_b2_theta05.log
+ A logs/r57_b1b_mu07.log
+ A logs/r58_b1b_mu09.log
+ A logs/r59_c_n50.log
+ A logs/r60_c_n200.log
+ A logs/r61_c_n500.log
+ A logs/r62_c_er.log
+ A logs/r63_c_ba.log
+ A logs/r64_c_persona_B.log
+ A logs/r65_c_persona_C.log
+ A logs/r66_sens_S_10.log
+ A logs/r66_sens_S_15.log
+ A logs/r66_sens_S_25.log
+ A logs/r66_sens_initmean_03.log
+ A logs/r66_sens_initmean_05.log
+ A logs/r66_sens_initmean_07.log
+ A logs/r66_sens_initmean_085.log
+ A logs/r66_sens_knet_10.log
+ A logs/r66_sens_knet_2.log
+ A logs/r66_sens_knet_6.log
+ A logs/r66_sens_kreact_00.log
+ A logs/r66_sens_kreact_05.log
+ A logs/r66_sens_kreact_15.log
+ A logs/r66_sens_kreact_20.log
+ A logs/r66_sens_p_000.log
+ A logs/r66_sens_p_005.log
+ A logs/r66_sens_p_010.log
+ A logs/r66_sens_p_030.log
+ A logs/r66_sens_p_100.log
+ A logs/r66_sens_std_005.log
+ A logs/r66_sens_std_015.log
+ A logs/r66_sens_std_020.log
+ A runs/run_20261021_214837_2a85/checks/part.parquet
+ A runs/run_20261021_214837_2a85/manifest.json
+ A runs/run_20261021_214837_2a85/report/fig_ablation.png
+ A runs/run_20261021_214837_2a85/report/fig_clip.png
+ A runs/run_20261021_214837_2a85/report/fig_dose_response.png
+ A runs/run_20261021_214837_2a85/report/report.md
+ A runs/run_20261021_214837_2a85/summary/part.parquet
+ A runs/run_20261021_214837_bbf0/checks/part.parquet
+ A runs/run_20261021_214837_bbf0/manifest.json
+ A runs/run_20261021_214837_bbf0/report/fig_ablation.png
+ A runs/run_20261021_214837_bbf0/report/fig_clip.png
+ A runs/run_20261021_214837_bbf0/report/fig_dose_response.png
+ A runs/run_20261021_214837_bbf0/report/report.md
+ A runs/run_20261021_214837_bbf0/summary/part.parquet
+ A runs/run_20261021_222255_7ac7/checks/part.parquet
+ A runs/run_20261021_222255_7ac7/manifest.json
+ A runs/run_20261021_222255_7ac7/report/fig_ablation.png
+ A runs/run_20261021_222255_7ac7/report/fig_clip.png
+ A runs/run_20261021_222255_7ac7/report/fig_dose_response.png
+ A runs/run_20261021_222255_7ac7/report/report.md
+ A runs/run_20261021_222255_7ac7/summary/part.parquet
+ A runs/run_20261021_222255_b12c/checks/part.parquet
+ A runs/run_20261021_222255_b12c/manifest.json
+ A runs/run_20261021_222255_b12c/report/fig_ablation.png
+ A runs/run_20261021_222255_b12c/report/fig_clip.png
+ A runs/run_20261021_222255_b12c/report/fig_dose_response.png
+ A runs/run_20261021_222255_b12c/report/report.md
+ A runs/run_20261021_222255_b12c/summary/part.parquet
+ A runs/run_20261021_222255_c081/checks/part.parquet
+ A runs/run_20261021_222255_c081/manifest.json
+ A runs/run_20261021_222255_c081/report/fig_ablation.png
+ A runs/run_20261021_222255_c081/report/fig_clip.png
+ A runs/run_20261021_222255_c081/report/fig_dose_response.png
+ A runs/run_20261021_222255_c081/report/report.md
+ A runs/run_20261021_222255_c081/summary/part.parquet
+ A runs/run_20261021_223419_1a04/checks/part.parquet
+ A runs/run_20261021_223419_1a04/manifest.json
+ A runs/run_20261021_223419_1a04/report/fig_ablation.png
+ A runs/run_20261021_223419_1a04/report/fig_clip.png
+ A runs/run_20261021_223419_1a04/report/fig_dose_response.png
+ A runs/run_20261021_223419_1a04/report/report.md
+ A runs/run_20261021_223419_1a04/summary/part.parquet
+ A runs/run_20261021_223419_6b62/checks/part.parquet
+ A runs/run_20261021_223419_6b62/manifest.json
+ A runs/run_20261021_223419_6b62/report/fig_ablation.png
+ A runs/run_20261021_223419_6b62/report/fig_clip.png
+ A runs/run_20261021_223419_6b62/report/fig_dose_response.png
+ A runs/run_20261021_223419_6b62/report/report.md
+ A runs/run_20261021_223419_6b62/summary/part.parquet
+ A runs/run_20261021_223419_a9b7/checks/part.parquet
+ A runs/run_20261021_223419_a9b7/manifest.json
+ A runs/run_20261021_223419_a9b7/report/fig_ablation.png
+ A runs/run_20261021_223419_a9b7/report/fig_clip.png
+ A runs/run_20261021_223419_a9b7/report/fig_dose_response.png
+ A runs/run_20261021_223419_a9b7/report/report.md
+ A runs/run_20261021_223419_a9b7/summary/part.parquet
+ A runs/run_20261021_223419_b9d3/checks/part.parquet
+ A runs/run_20261021_223419_b9d3/manifest.json
+ A runs/run_20261021_223419_b9d3/report/fig_ablation.png
+ A runs/run_20261021_223419_b9d3/report/fig_clip.png
+ A runs/run_20261021_223419_b9d3/report/fig_dose_response.png
+ A runs/run_20261021_223419_b9d3/report/report.md
+ A runs/run_20261021_223419_b9d3/summary/part.parquet
+ A runs/run_20261021_224103_60bd/checks/part.parquet
+ A runs/run_20261021_224103_60bd/manifest.json
+ A runs/run_20261021_224103_60bd/report/fig_ablation.png
+ A runs/run_20261021_224103_60bd/report/fig_clip.png
+ A runs/run_20261021_224103_60bd/report/fig_dose_response.png
+ A runs/run_20261021_224103_60bd/report/report.md
+ A runs/run_20261021_224103_60bd/summary/part.parquet
+ A runs/run_20261021_224103_d2b1/checks/part.parquet
+ A runs/run_20261021_224103_d2b1/manifest.json
+ A runs/run_20261021_224103_d2b1/report/fig_ablation.png
+ A runs/run_20261021_224103_d2b1/report/fig_clip.png
+ A runs/run_20261021_224103_d2b1/report/fig_dose_response.png
+ A runs/run_20261021_224103_d2b1/report/report.md
+ A runs/run_20261021_224103_d2b1/summary/part.parquet
+ A runs/run_20261021_224103_e7dd/checks/part.parquet
+ A runs/run_20261021_224103_e7dd/manifest.json
+ A runs/run_20261021_224103_e7dd/report/fig_ablation.png
+ A runs/run_20261021_224103_e7dd/report/fig_clip.png
+ A runs/run_20261021_224103_e7dd/report/fig_dose_response.png
+ A runs/run_20261021_224103_e7dd/report/report.md
+ A runs/run_20261021_224103_e7dd/summary/part.parquet
+ A runs/run_20261021_224103_f1aa/checks/part.parquet
+ A runs/run_20261021_224103_f1aa/manifest.json
+ A runs/run_20261021_224103_f1aa/report/fig_ablation.png
+ A runs/run_20261021_224103_f1aa/report/fig_clip.png
+ A runs/run_20261021_224103_f1aa/report/fig_dose_response.png
+ A runs/run_20261021_224103_f1aa/report/report.md
+ A runs/run_20261021_224103_f1aa/summary/part.parquet
+ A runs/run_20261021_225544_0540/checks/part.parquet
+ A runs/run_20261021_225544_0540/manifest.json
+ A runs/run_20261021_225544_0540/report/fig_ablation.png
+ A runs/run_20261021_225544_0540/report/fig_clip.png
+ A runs/run_20261021_225544_0540/report/fig_dose_response.png
+ A runs/run_20261021_225544_0540/report/report.md
+ A runs/run_20261021_225544_0540/summary/part.parquet
+ A runs/run_20261021_225544_5234/checks/part.parquet
+ A runs/run_20261021_225544_5234/manifest.json
+ A runs/run_20261021_225544_5234/report/fig_ablation.png
+ A runs/run_20261021_225544_5234/report/fig_clip.png
+ A runs/run_20261021_225544_5234/report/fig_dose_response.png
+ A runs/run_20261021_225544_5234/report/report.md
+ A runs/run_20261021_225544_5234/summary/part.parquet
+ A runs/run_20261021_225544_7be1/checks/part.parquet
+ A runs/run_20261021_225544_7be1/manifest.json
+ A runs/run_20261021_225544_7be1/report/fig_ablation.png
+ A runs/run_20261021_225544_7be1/report/fig_clip.png
+ A runs/run_20261021_225544_7be1/report/fig_dose_response.png
+ A runs/run_20261021_225544_7be1/report/report.md
+ A runs/run_20261021_225544_7be1/summary/part.parquet
+ A runs/run_20261021_225725_02ed/checks/part.parquet
+ A runs/run_20261021_225725_02ed/manifest.json
+ A runs/run_20261021_225725_02ed/report/fig_ablation.png
+ A runs/run_20261021_225725_02ed/report/fig_clip.png
+ A runs/run_20261021_225725_02ed/report/fig_dose_response.png
+ A runs/run_20261021_225725_02ed/report/report.md
+ A runs/run_20261021_225725_02ed/summary/part.parquet
+ A runs/run_20261021_225725_3ca5/checks/part.parquet
+ A runs/run_20261021_225725_3ca5/manifest.json
+ A runs/run_20261021_225725_3ca5/report/fig_ablation.png
+ A runs/run_20261021_225725_3ca5/report/fig_clip.png
+ A runs/run_20261021_225725_3ca5/report/fig_dose_response.png
+ A runs/run_20261021_225725_3ca5/report/report.md
+ A runs/run_20261021_225725_3ca5/summary/part.parquet
+ A runs/run_20261021_225850_2a41/checks/part.parquet
+ A runs/run_20261021_225850_2a41/manifest.json
+ A runs/run_20261021_225850_2a41/report/fig_ablation.png
+ A runs/run_20261021_225850_2a41/report/fig_clip.png
+ A runs/run_20261021_225850_2a41/report/fig_dose_response.png
+ A runs/run_20261021_225850_2a41/report/report.md
+ A runs/run_20261021_225850_2a41/summary/part.parquet
+ A runs/run_20261021_225911_2f7e/checks/part.parquet
+ A runs/run_20261021_225911_2f7e/manifest.json
+ A runs/run_20261021_225911_2f7e/report/fig_ablation.png
+ A runs/run_20261021_225911_2f7e/report/fig_clip.png
+ A runs/run_20261021_225911_2f7e/report/fig_dose_response.png
+ A runs/run_20261021_225911_2f7e/report/report.md
+ A runs/run_20261021_225911_2f7e/summary/part.parquet
+ A runs/run_20261021_225912_f32e/checks/part.parquet
+ A runs/run_20261021_225912_f32e/manifest.json
+ A runs/run_20261021_225912_f32e/report/fig_ablation.png
+ A runs/run_20261021_225912_f32e/report/fig_clip.png
+ A runs/run_20261021_225912_f32e/report/fig_dose_response.png
+ A runs/run_20261021_225912_f32e/report/report.md
+ A runs/run_20261021_225912_f32e/summary/part.parquet
+ A runs/run_20261021_230038_e7cc/checks/part.parquet
+ A runs/run_20261021_230038_e7cc/manifest.json
+ A runs/run_20261021_230038_e7cc/report/fig_ablation.png
+ A runs/run_20261021_230038_e7cc/report/fig_clip.png
+ A runs/run_20261021_230038_e7cc/report/fig_dose_response.png
+ A runs/run_20261021_230038_e7cc/report/report.md
+ A runs/run_20261021_230038_e7cc/summary/part.parquet
+ A runs/run_20261021_230100_0359/checks/part.parquet
+ A runs/run_20261021_230100_0359/manifest.json
+ A runs/run_20261021_230100_0359/report/fig_ablation.png
+ A runs/run_20261021_230100_0359/report/fig_clip.png
+ A runs/run_20261021_230100_0359/report/fig_dose_response.png
+ A runs/run_20261021_230100_0359/report/report.md
+ A runs/run_20261021_230100_0359/summary/part.parquet
+ A runs/run_20261021_230101_be65/checks/part.parquet
+ A runs/run_20261021_230101_be65/manifest.json
+ A runs/run_20261021_230101_be65/report/fig_ablation.png
+ A runs/run_20261021_230101_be65/report/fig_clip.png
+ A runs/run_20261021_230101_be65/report/fig_dose_response.png
+ A runs/run_20261021_230101_be65/report/report.md
+ A runs/run_20261021_230101_be65/summary/part.parquet
+ A runs/run_20261021_230234_3e81/checks/part.parquet
+ A runs/run_20261021_230234_3e81/manifest.json
+ A runs/run_20261021_230234_3e81/report/fig_ablation.png
+ A runs/run_20261021_230234_3e81/report/fig_clip.png
+ A runs/run_20261021_230234_3e81/report/fig_dose_response.png
+ A runs/run_20261021_230234_3e81/report/report.md
+ A runs/run_20261021_230234_3e81/summary/part.parquet
+ A runs/run_20261021_230254_bbb2/checks/part.parquet
+ A runs/run_20261021_230254_bbb2/manifest.json
+ A runs/run_20261021_230254_bbb2/report/fig_ablation.png
+ A runs/run_20261021_230254_bbb2/report/fig_clip.png
+ A runs/run_20261021_230254_bbb2/report/fig_dose_response.png
+ A runs/run_20261021_230254_bbb2/report/report.md
+ A runs/run_20261021_230254_bbb2/summary/part.parquet
+ A runs/run_20261021_230256_4e7d/checks/part.parquet
+ A runs/run_20261021_230256_4e7d/manifest.json
+ A runs/run_20261021_230256_4e7d/report/fig_ablation.png
+ A runs/run_20261021_230256_4e7d/report/fig_clip.png
+ A runs/run_20261021_230256_4e7d/report/fig_dose_response.png
+ A runs/run_20261021_230256_4e7d/report/report.md
+ A runs/run_20261021_230256_4e7d/summary/part.parquet
+ A runs/run_20261021_230436_0d2b/checks/part.parquet
+ A runs/run_20261021_230436_0d2b/manifest.json
+ A runs/run_20261021_230436_0d2b/report/fig_ablation.png
+ A runs/run_20261021_230436_0d2b/report/fig_clip.png
+ A runs/run_20261021_230436_0d2b/report/fig_dose_response.png
+ A runs/run_20261021_230436_0d2b/report/report.md
+ A runs/run_20261021_230436_0d2b/summary/part.parquet
+ A runs/run_20261021_230459_e7af/checks/part.parquet
+ A runs/run_20261021_230459_e7af/manifest.json
+ A runs/run_20261021_230459_e7af/report/fig_ablation.png
+ A runs/run_20261021_230459_e7af/report/fig_clip.png
+ A runs/run_20261021_230459_e7af/report/fig_dose_response.png
+ A runs/run_20261021_230459_e7af/report/report.md
+ A runs/run_20261021_230459_e7af/summary/part.parquet
+ A runs/run_20261021_230504_d463/checks/part.parquet
+ A runs/run_20261021_230504_d463/manifest.json
+ A runs/run_20261021_230504_d463/report/fig_ablation.png
+ A runs/run_20261021_230504_d463/report/fig_clip.png
+ A runs/run_20261021_230504_d463/report/fig_dose_response.png
+ A runs/run_20261021_230504_d463/report/report.md
+ A runs/run_20261021_230504_d463/summary/part.parquet
+ A runs/run_20261021_230638_33ec/checks/part.parquet
+ A runs/run_20261021_230638_33ec/manifest.json
+ A runs/run_20261021_230638_33ec/report/fig_ablation.png
+ A runs/run_20261021_230638_33ec/report/fig_clip.png
+ A runs/run_20261021_230638_33ec/report/fig_dose_response.png
+ A runs/run_20261021_230638_33ec/report/report.md
+ A runs/run_20261021_230638_33ec/summary/part.parquet
+ A runs/run_20261021_230659_b454/checks/part.parquet
+ A runs/run_20261021_230659_b454/manifest.json
+ A runs/run_20261021_230659_b454/report/fig_ablation.png
+ A runs/run_20261021_230659_b454/report/fig_clip.png
+ A runs/run_20261021_230659_b454/report/fig_dose_response.png
+ A runs/run_20261021_230659_b454/report/report.md
+ A runs/run_20261021_230659_b454/summary/part.parquet
+ A runs/run_20261021_230702_8714/checks/part.parquet
+ A runs/run_20261021_230702_8714/manifest.json
+ A runs/run_20261021_230702_8714/report/fig_ablation.png
+ A runs/run_20261021_230702_8714/report/fig_clip.png
+ A runs/run_20261021_230702_8714/report/fig_dose_response.png
+ A runs/run_20261021_230702_8714/report/report.md
+ A runs/run_20261021_230702_8714/summary/part.parquet
+ A runs/run_20261021_230827_48b1/checks/part.parquet
+ A runs/run_20261021_230827_48b1/manifest.json
+ A runs/run_20261021_230827_48b1/report/fig_ablation.png
+ A runs/run_20261021_230827_48b1/report/fig_clip.png
+ A runs/run_20261021_230827_48b1/report/fig_dose_response.png
+ A runs/run_20261021_230827_48b1/report/report.md
+ A runs/run_20261021_230827_48b1/summary/part.parquet
+ A runs/run_20261021_230845_6df9/checks/part.parquet
+ A runs/run_20261021_230845_6df9/manifest.json
+ A runs/run_20261021_230845_6df9/report/fig_ablation.png
+ A runs/run_20261021_230845_6df9/report/fig_clip.png
+ A runs/run_20261021_230845_6df9/report/fig_dose_response.png
+ A runs/run_20261021_230845_6df9/report/report.md
+ A runs/run_20261021_230845_6df9/summary/part.parquet
+ A runs/run_20261021_230847_9d1b/checks/part.parquet
+ A runs/run_20261021_230847_9d1b/manifest.json
+ A runs/run_20261021_230847_9d1b/report/fig_ablation.png
+ A runs/run_20261021_230847_9d1b/report/fig_clip.png
+ A runs/run_20261021_230847_9d1b/report/fig_dose_response.png
+ A runs/run_20261021_230847_9d1b/report/report.md
+ A runs/run_20261021_230847_9d1b/summary/part.parquet
+ M scripts/aggregate_sens.py
+ M scripts/analyze_ci_emaj.py
+ M scripts/b1_contribution.py
+ M scripts/b2_mechanism.py
+ M scripts/c_robustness.py
+ M scripts/check_emaj_rates.py
+ M scripts/compare_crn.py
+ M scripts/decompose_effect.py
+ M scripts/export_schema_csv.py
+ A scripts/hive.py
+ M scripts/run_expriment.py
+ M scripts/runlog.py
+ M scripts/sensitivity.py
+ M src/io_/schema.py
+ M src/run/experiment.py
+ M src/run/metrics.py
+ M src/world/build.py
+ M src/world/network.py
+ M tests/test_analysis.py
+ A tests/test_experiment.py
+?? configs/scenario2_20point.yaml
+?? logs/70_near_threshold_seeds0-29.log
+?? scripts/near_threshold.py
+near_threshold run=run_20261022_122436_a70c
+------------------------------------------------------------------------------------------------
+====================================================================================================================
+閾値近傍の参加者割合と閾値またぎ: run=run_20261022_122436_a70c delta=[0.05, 0.1] theta=[0.3, 0.4, 0.5, 0.6, 0.7]
+  frac_near=|O(T*)-theta|<delta の割合 / cross=初期->T* で閾値またぎの人数 / switch=T* で ctrl と treat が反対側の人数
+====================================================================================================================
+
+  W=0.50  (frac_near: |O-theta|<delta の割合, 95%CI)
+    cond             theta delta             ctrl(介入なし)            treat(介入あり)
+    none              0.30  0.05 +0.2023 [+0.1920,+0.2133] +0.0580 [+0.0497,+0.0667]
+    none              0.30  0.10 +0.3647 [+0.3543,+0.3750] +0.1303 [+0.1213,+0.1393]
+    none              0.40  0.05 +0.1353 [+0.1250,+0.1453] +0.1057 [+0.0967,+0.1143]
+    none              0.40  0.10 +0.2917 [+0.2783,+0.3040] +0.2207 [+0.2093,+0.2323]
+    none              0.50  0.05 +0.1120 [+0.1020,+0.1233] +0.1590 [+0.1453,+0.1727]
+    none              0.50  0.10 +0.2670 [+0.2553,+0.2787] +0.3087 [+0.2963,+0.3203]
+    none              0.60  0.05 +0.2090 [+0.1953,+0.2227] +0.1513 [+0.1393,+0.1627]
+    none              0.60  0.10 +0.3810 [+0.3680,+0.3940] +0.2657 [+0.2540,+0.2773]
+    none              0.70  0.05 +0.1877 [+0.1767,+0.1990] +0.0480 [+0.0417,+0.0550]
+    none              0.70  0.10 +0.3253 [+0.3157,+0.3347] +0.1173 [+0.1063,+0.1280]
+    ABL-SNS+ALPHA     0.30  0.05 +0.3397 [+0.3287,+0.3497] +0.0070 [+0.0043,+0.0100]
+    ABL-SNS+ALPHA     0.30  0.10 +0.4567 [+0.4500,+0.4633] +0.0220 [+0.0167,+0.0273]
+    ABL-SNS+ALPHA     0.40  0.05 +0.1030 [+0.0940,+0.1123] +0.0107 [+0.0073,+0.0140]
+    ABL-SNS+ALPHA     0.40  0.10 +0.2810 [+0.2673,+0.2933] +0.0330 [+0.0263,+0.0403]
+    ABL-SNS+ALPHA     0.50  0.05 +0.0160 [+0.0117,+0.0203] +0.0480 [+0.0403,+0.0557]
+    ABL-SNS+ALPHA     0.50  0.10 +0.0757 [+0.0670,+0.0850] +0.1010 [+0.0917,+0.1107]
+    ABL-SNS+ALPHA     0.60  0.05 +0.0693 [+0.0613,+0.0777] +0.1067 [+0.0987,+0.1150]
+    ABL-SNS+ALPHA     0.60  0.10 +0.1767 [+0.1630,+0.1903] +0.2237 [+0.2110,+0.2357]
+    ABL-SNS+ALPHA     0.70  0.05 +0.2277 [+0.2170,+0.2390] +0.1930 [+0.1817,+0.2050]
+    ABL-SNS+ALPHA     0.70  0.10 +0.4077 [+0.3967,+0.4177] +0.3587 [+0.3463,+0.3703]
+
+  W=0.50  (cross: 初期->T* の閾値またぎ人数割合 / switch: ctrl と treat が反対側の割合)
+    cond             theta cross_ctrl  cross_treat     switch
+    none              0.30     0.2170       0.4983     0.2813
+    none              0.40     0.4040       0.5740     0.1700
+    none              0.50     0.5080       0.7177     0.2103
+    none              0.60     0.6483       0.8600     0.2117
+    none              0.70     0.7367       0.8317     0.0950
+    ABL-SNS+ALPHA     0.30     0.2223       0.4973     0.2750
+    ABL-SNS+ALPHA     0.40     0.4630       0.5033     0.0403
+    ABL-SNS+ALPHA     0.50     0.5020       0.5290     0.0270
+    ABL-SNS+ALPHA     0.60     0.5160       0.5817     0.0657
+    ABL-SNS+ALPHA     0.70     0.5270       0.6010     0.0740
+
+  W=0.60  (frac_near: |O-theta|<delta の割合, 95%CI)
+    cond             theta delta             ctrl(介入なし)            treat(介入あり)
+    none              0.30  0.05 +0.2023 [+0.1920,+0.2133] +0.0610 [+0.0527,+0.0690]
+    none              0.30  0.10 +0.3647 [+0.3543,+0.3750] +0.1330 [+0.1223,+0.1437]
+    none              0.40  0.05 +0.1353 [+0.1250,+0.1453] +0.1033 [+0.0940,+0.1127]
+    none              0.40  0.10 +0.2917 [+0.2783,+0.3040] +0.2163 [+0.2037,+0.2293]
+    none              0.50  0.05 +0.1120 [+0.1020,+0.1233] +0.1580 [+0.1450,+0.1707]
+    none              0.50  0.10 +0.2670 [+0.2553,+0.2787] +0.2953 [+0.2820,+0.3087]
+    none              0.60  0.05 +0.2090 [+0.1953,+0.2227] +0.1437 [+0.1323,+0.1553]
+    none              0.60  0.10 +0.3810 [+0.3680,+0.3940] +0.2623 [+0.2513,+0.2737]
+    none              0.70  0.05 +0.1877 [+0.1767,+0.1990] +0.0527 [+0.0457,+0.0597]
+    none              0.70  0.10 +0.3253 [+0.3157,+0.3347] +0.1230 [+0.1117,+0.1343]
+    ABL-SNS+ALPHA     0.30  0.05 +0.3397 [+0.3287,+0.3497] +0.0153 [+0.0110,+0.0200]
+    ABL-SNS+ALPHA     0.30  0.10 +0.4567 [+0.4500,+0.4633] +0.0340 [+0.0277,+0.0403]
+    ABL-SNS+ALPHA     0.40  0.05 +0.1030 [+0.0940,+0.1123] +0.0140 [+0.0100,+0.0183]
+    ABL-SNS+ALPHA     0.40  0.10 +0.2810 [+0.2673,+0.2933] +0.0373 [+0.0307,+0.0440]
+    ABL-SNS+ALPHA     0.50  0.05 +0.0160 [+0.0117,+0.0203] +0.0453 [+0.0383,+0.0520]
+    ABL-SNS+ALPHA     0.50  0.10 +0.0757 [+0.0670,+0.0850] +0.1017 [+0.0923,+0.1113]
+    ABL-SNS+ALPHA     0.60  0.05 +0.0693 [+0.0613,+0.0777] +0.0983 [+0.0900,+0.1073]
+    ABL-SNS+ALPHA     0.60  0.10 +0.1767 [+0.1630,+0.1903] +0.2183 [+0.2070,+0.2303]
+    ABL-SNS+ALPHA     0.70  0.05 +0.2277 [+0.2170,+0.2390] +0.1997 [+0.1883,+0.2120]
+    ABL-SNS+ALPHA     0.70  0.10 +0.4077 [+0.3967,+0.4177] +0.3567 [+0.3457,+0.3677]
+
+  W=0.60  (cross: 初期->T* の閾値またぎ人数割合 / switch: ctrl と treat が反対側の割合)
+    cond             theta cross_ctrl  cross_treat     switch
+    none              0.30     0.2170       0.5033     0.2863
+    none              0.40     0.4040       0.5813     0.1773
+    none              0.50     0.5080       0.7183     0.2110
+    none              0.60     0.6483       0.8540     0.2057
+    none              0.70     0.7367       0.8290     0.0923
+    ABL-SNS+ALPHA     0.30     0.2223       0.4937     0.2713
+    ABL-SNS+ALPHA     0.40     0.4630       0.5027     0.0397
+    ABL-SNS+ALPHA     0.50     0.5020       0.5297     0.0277
+    ABL-SNS+ALPHA     0.60     0.5160       0.5817     0.0657
+    ABL-SNS+ALPHA     0.70     0.5270       0.5963     0.0693
+
+  W=1.00  (frac_near: |O-theta|<delta の割合, 95%CI)
+    cond             theta delta             ctrl(介入なし)            treat(介入あり)
+    none              0.30  0.05 +0.2023 [+0.1920,+0.2133] +0.0897 [+0.0803,+0.0997]
+    none              0.30  0.10 +0.3647 [+0.3543,+0.3750] +0.1967 [+0.1823,+0.2117]
+    none              0.40  0.05 +0.1353 [+0.1250,+0.1453] +0.0770 [+0.0683,+0.0863]
+    none              0.40  0.10 +0.2917 [+0.2783,+0.3040] +0.1790 [+0.1700,+0.1877]
+    none              0.50  0.05 +0.1120 [+0.1020,+0.1233] +0.1357 [+0.1253,+0.1460]
+    none              0.50  0.10 +0.2670 [+0.2553,+0.2787] +0.2560 [+0.2423,+0.2693]
+    none              0.60  0.05 +0.2090 [+0.1953,+0.2227] +0.1680 [+0.1577,+0.1787]
+    none              0.60  0.10 +0.3810 [+0.3680,+0.3940] +0.3170 [+0.3063,+0.3277]
+    none              0.70  0.05 +0.1877 [+0.1767,+0.1990] +0.1180 [+0.1067,+0.1290]
+    none              0.70  0.10 +0.3253 [+0.3157,+0.3347] +0.2187 [+0.2057,+0.2320]
+    ABL-SNS+ALPHA     0.30  0.05 +0.3397 [+0.3287,+0.3497] +0.0863 [+0.0770,+0.0960]
+    ABL-SNS+ALPHA     0.30  0.10 +0.4567 [+0.4500,+0.4633] +0.1697 [+0.1537,+0.1853]
+    ABL-SNS+ALPHA     0.40  0.05 +0.1030 [+0.0940,+0.1123] +0.0253 [+0.0203,+0.0303]
+    ABL-SNS+ALPHA     0.40  0.10 +0.2810 [+0.2673,+0.2933] +0.0640 [+0.0557,+0.0720]
+    ABL-SNS+ALPHA     0.50  0.05 +0.0160 [+0.0117,+0.0203] +0.0250 [+0.0200,+0.0300]
+    ABL-SNS+ALPHA     0.50  0.10 +0.0757 [+0.0670,+0.0850] +0.0707 [+0.0617,+0.0797]
+    ABL-SNS+ALPHA     0.60  0.05 +0.0693 [+0.0613,+0.0777] +0.0783 [+0.0700,+0.0867]
+    ABL-SNS+ALPHA     0.60  0.10 +0.1767 [+0.1630,+0.1903] +0.1943 [+0.1813,+0.2073]
+    ABL-SNS+ALPHA     0.70  0.05 +0.2277 [+0.2170,+0.2390] +0.2213 [+0.2113,+0.2323]
+    ABL-SNS+ALPHA     0.70  0.10 +0.4077 [+0.3967,+0.4177] +0.3920 [+0.3810,+0.4023]
+
+  W=1.00  (cross: 初期->T* の閾値またぎ人数割合 / switch: ctrl と treat が反対側の割合)
+    cond             theta cross_ctrl  cross_treat     switch
+    none              0.30     0.2170       0.4473     0.2303
+    none              0.40     0.4040       0.5240     0.1200
+    none              0.50     0.5080       0.6250     0.1177
+    none              0.60     0.6483       0.7573     0.1090
+    none              0.70     0.7367       0.7903     0.0537
+    ABL-SNS+ALPHA     0.30     0.2223       0.4440     0.2217
+    ABL-SNS+ALPHA     0.40     0.4630       0.4900     0.0270
+    ABL-SNS+ALPHA     0.50     0.5020       0.5067     0.0047
+    ABL-SNS+ALPHA     0.60     0.5160       0.5380     0.0220
+    ABL-SNS+ALPHA     0.70     0.5270       0.5493     0.0223
+
+-> artifacts/e3_near_threshold.csv (60 行)

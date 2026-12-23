@@ -1,0 +1,61 @@
+@startuml fig1_2_usecase
+' ユースケース図（優先度低） — 1.3 節（研究の位置づけ）か第4章冒頭に置く
+' 想定する操作は scripts/ と configs/ の使い方に対応する:
+'   W の走査 = configs/*.yaml の W_values ＋ scripts/run_expriment.py
+'   Ablation の切替 = experiment.ablation_conditions
+'   前提確認 = run/checks.py と checks/part.parquet、scripts/*（C2〜C4）
+'   レポート出力 = io_/writer.py ＋ analysis/{stats,report}.py
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans CJK JP"
+skinparam defaultFontSize 12
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.3
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam rectangle {
+  BorderColor #333333
+  BackgroundColor #FBF1DF
+}
+left to right direction
+
+actor "DAO 運営者" as op
+actor "研究者" as rs
+
+rectangle "反実仮想測定基盤（jasmin-sns）" {
+  usecase "設定を検証する\n（範囲・警告の2段階）" as uc0
+  usecase "同じ世界で\n介入あり／なしを実行する" as uc1
+  usecase "介入強度 W を走査する" as uc2
+  usecase "Ablation 条件を切り替える" as uc3
+  usecase "ペルソナ・参加者数を変える" as uc5
+  usecase "前提を確認する\n（経路分離・単調性）" as uc4
+  usecase "レポートを出力する" as uc6
+}
+
+op --> uc2
+op --> uc6
+rs --> uc3
+rs --> uc4
+rs --> uc5
+rs --> uc6
+
+uc2 .> uc1 : «include»
+uc3 .> uc1 : «include»
+
+note right of uc0
+  どの操作も、設定ファイルの読込と検査（config.load）を
+  最初に通る
+end note
+
+note bottom of uc1
+  介入ありとなしで World を共有し、
+  異なるのは W と Ablation 条件だけ
+end note
+
+note bottom of uc4
+  経路分離の検査は、結果を見る前に
+  前提が壊れていないかを確かめる操作
+end note
+@enduml
