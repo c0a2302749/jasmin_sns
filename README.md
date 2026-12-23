@@ -74,16 +74,16 @@ uv run python scripts/run_expriment.py -c configs/default.yaml -o runs
 | `--seed-start N` | シードの開始値を上書き（例: `60`） |
 | `--n-seeds N` | シードの数を上書き（例: `1` でお試し実行） |
 
-動作確認だけしたい場合は、`configs/quick.yaml`（小さいネットワーク・短いターン数・1シード）
+動作確認だけしたい場合は、`configs/quick.yaml`（小さいネットワーク・短いターン数・5シード）
 を使ってください。数秒で終わります。
 
 ```bash
 uv run python scripts/run_expriment.py -c configs/quick.yaml -o runs
 ```
 
+> `n_seeds` は 5 以上にするのが推奨です（5 未満だと統計的信頼区間の精度が不十分なため警告が出ます）。
 > `configs/default.yaml` は本番相当（100人・500ターン・30シード・4条件・5段階の W）なので、
-> 全部回すと数分〜数十分かかります。お試しのときは `--n-seeds 1` を付けるか、
-> `configs/quick.yaml` を推奨します。
+> 全部回すと数分〜数十分かかります。お試しのときは `configs/quick.yaml` を推奨します。
 
 ### 設定ファイルについて
 
@@ -95,7 +95,7 @@ uv run python scripts/run_expriment.py -c configs/quick.yaml -o runs
 | 設定ファイル | 用途 |
 |---|---|
 | `configs/default.yaml` | 本番相当の標準設定（100人・500ターン・30シード） |
-| `configs/quick.yaml` | 動作確認用の小さい設定（20人・50ターン・1シード） |
+| `configs/quick.yaml` | 動作確認用の小さい設定（20人・50ターン・5シード） |
 | `configs/main_o0_080.yaml` / `main_o0_080_grid.yaml` | 論文の主実験 |
 | `configs/e1_*.yaml` 〜 `e4_*.yaml` | 論文の各分析（E1〜E4）用 |
 | `configs/c2_*.yaml` | ペルソナ・参加者数などの追加確認 |
